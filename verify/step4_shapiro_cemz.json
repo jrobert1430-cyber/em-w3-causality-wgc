@@ -1,0 +1,295 @@
+{
+  "convention_lock_vs_G1A": {
+    "fac_1pm": 1.0000000000772227,
+    "fac_log": 1.0000008555044555,
+    "rt_fac": 1.0
+  },
+  "extrn_1pm_2pm_1way": {
+    "gx": [
+      "-1152",
+      "-2205*pi/2"
+    ],
+    "gp": [
+      "1152",
+      "2205*pi/2"
+    ],
+    "pp": [
+      "0",
+      "0"
+    ],
+    "hyb_x": [
+      "-576",
+      "-2205*pi/4"
+    ],
+    "hyb_p": [
+      "576",
+      "2205*pi/4"
+    ],
+    "null": [
+      "0",
+      "-27*pi/2"
+    ]
+  },
+  "extrn_log_slopes_1way": {
+    "gx": {
+      "slope_1way": -9.545958623497611,
+      "ratio_to_minus_sqrt2_dc": 2.000003577955959
+    },
+    "gp": {
+      "slope_1way": 7.954978568045771,
+      "ratio_to_minus_sqrt2_dc": 2.000006858545357
+    },
+    "pp": {
+      "slope_1way": 1.5909800554518323,
+      "ratio_to_minus_sqrt2_dc": 1.9999871750089597
+    },
+    "hyb_x": {
+      "slope_1way": -4.772979311748806,
+      "ratio_to_minus_sqrt2_dc": 2.000003577955959
+    },
+    "hyb_p": {
+      "slope_1way": 4.7729793117487995,
+      "ratio_to_minus_sqrt2_dc": 2.0000035779559564
+    },
+    "null": {
+      "slope_1way": -0.6166136003563637,
+      "ratio_to_minus_sqrt2_dc": 1.9999988689388268
+    }
+  },
+  "all_orders_trace_cancellation_max_rel_err": 4.2678897273358464e-16,
+  "log_prefactors_rph_units": {
+    "C_schw_w3": 138.5641831476848,
+    "C_extrn_gx": 76.36766898798089,
+    "C_extrn_hyb": 38.183834493990446,
+    "C_schw_a3": 6.92820915738424,
+    "C_extrn_a3": 8.485296554220099
+  },
+  "crossovers_L10": {
+    "Schw W^3 (asymptotic w<=M_UV)": {
+      "x_crit": 14.714386678450232,
+      "max_val": 626.8997717656025,
+      "C_eff": 983.8569690963266,
+      "k_b": 1.7320508075688772,
+      "power": 3
+    },
+    "Schw W^3 (local w_loc<=M_UV)": {
+      "x_crit": 11.098700532543823,
+      "max_val": 69.65553019617808,
+      "C_eff": 568.0300859518535,
+      "k_b": 1.0,
+      "power": 3
+    },
+    "ExtRN W^3 grav (asymptotic w<=M_UV)": {
+      "x_crit": 11.987741131079092,
+      "max_val": 531.9425922411459,
+      "C_eff": 542.2387058521899,
+      "k_b": 2.0,
+      "power": 3
+    },
+    "ExtRN W^3 grav (local w_loc<=M_UV)": {
+      "x_crit": 8.311306512347102,
+      "max_val": 33.24641201507162,
+      "C_eff": 271.11935292609496,
+      "k_b": 1.0,
+      "power": 3
+    },
+    "ExtRN W^3 hyb (asymptotic w<=M_UV)": {
+      "x_crit": 9.248288756053986,
+      "max_val": 265.97129612057296,
+      "C_eff": 271.11935292609496,
+      "k_b": 2.0,
+      "power": 3
+    },
+    "ExtRN W^3 hyb (local w_loc<=M_UV)": {
+      "x_crit": 6.294430426809162,
+      "max_val": 16.62320600753581,
+      "C_eff": 135.55967646304748,
+      "k_b": 1.0,
+      "power": 3
+    },
+    "Schw W^3 dRT (eps_EFT=0.1)": {
+      "x_crit": 12.493347624736817,
+      "max_val": 2.0896659058853424,
+      "C_eff": 113.60601719037071,
+      "k_b": 0.31622776601683794,
+      "power": 2
+    },
+    "ExtRN W^3 hyb dRT (eps_EFT=0.1)": {
+      "x_crit": null,
+      "max_val": 0.49869618022607437,
+      "C_eff": 27.1119352926095,
+      "k_b": 0.31622776601683794,
+      "power": 2
+    },
+    "Schw a3 WFF (asymptotic w<=M_UV)": {
+      "x_crit": 206.63092212135444,
+      "max_val": 22.39063346272896,
+      "C_eff": 35.13987684625286,
+      "k_b": 1.7320508075688772,
+      "power": 1
+    },
+    "Schw a3 WFF (local w_loc<=M_UV)": {
+      "x_crit": 91.66386403836917,
+      "max_val": 7.46354448757632,
+      "C_eff": 20.288017356474388,
+      "k_b": 1.0,
+      "power": 1
+    },
+    "ExtRN a3 WFF uncomp (asymptotic w<=M_UV)": {
+      "x_crit": 270.91919897208453,
+      "max_val": 31.665167071658377,
+      "C_eff": 43.03742412300434,
+      "k_b": 2.0,
+      "power": 1
+    },
+    "ExtRN a3 WFF uncomp (local w_loc<=M_UV)": {
+      "x_crit": 98.84799581156457,
+      "max_val": 7.916291767914594,
+      "C_eff": 21.51871206150217,
+      "k_b": 1.0,
+      "power": 1
+    }
+  },
+  "uv_controls": [
+    {
+      "name": "L=10 CEMZ Positivity Bound (max)",
+      "note": "Island boundary",
+      "abs_a3_Muv2": 5.072,
+      "abs_tilde_beta3": 7.10037,
+      "x_crit_w3_local": 11.098700532543823,
+      "x_crit_w3_asym": 14.714386678450232,
+      "x_crit_a3_local": 91.66386403836917,
+      "dphi_schw_w3_x10": 1.3079376082848648,
+      "dphi_schw_w3_x100": 0.0026158752165697297,
+      "dphi_extrn_hyb_x10": 0.31213769023490895,
+      "dphi_schw_a3_x10": 4.67148863314224,
+      "dphi_schw_a3_x100": 0.934297726628448
+    },
+    {
+      "name": "Control 1: Type II Superstring",
+      "note": "Exact 0 (SUSY)",
+      "abs_a3_Muv2": 0.0,
+      "abs_tilde_beta3": 0.0,
+      "x_crit_w3_local": null,
+      "x_crit_w3_asym": null,
+      "x_crit_a3_local": null,
+      "dphi_schw_w3_x10": 0.0,
+      "dphi_schw_w3_x100": 0.0,
+      "dphi_extrn_hyb_x10": 0.0,
+      "dphi_schw_a3_x10": 0.0,
+      "dphi_schw_a3_x100": 0.0
+    },
+    {
+      "name": "Control 2: Heterotic KK (graviphoton)",
+      "note": "|a3 M_UV^2|=1/2, tb3=0",
+      "abs_a3_Muv2": 0.5,
+      "abs_tilde_beta3": 0.0,
+      "x_crit_w3_local": null,
+      "x_crit_w3_asym": null,
+      "x_crit_a3_local": null,
+      "dphi_schw_w3_x10": 0.0,
+      "dphi_schw_w3_x100": 0.0,
+      "dphi_extrn_hyb_x10": 0.0,
+      "dphi_schw_a3_x10": 0.4605174125731703,
+      "dphi_schw_a3_x100": 0.09210348251463406
+    },
+    {
+      "name": "Control 3: Bosonic String (KLT)",
+      "note": "|tb3|=1/6 (c_R3 M^4=1/3)",
+      "abs_a3_Muv2": 0.0,
+      "abs_tilde_beta3": 0.16666666666666666,
+      "x_crit_w3_local": 2.1837664401014387,
+      "x_crit_w3_asym": 3.4575987238934878,
+      "x_crit_a3_local": null,
+      "dphi_schw_w3_x10": 0.03070116083821136,
+      "dphi_schw_w3_x100": 6.140232167642271e-05,
+      "dphi_extrn_hyb_x10": 0.0073267940082678545,
+      "dphi_schw_a3_x10": 0.0,
+      "dphi_schw_a3_x100": 0.0
+    },
+    {
+      "name": "Control 4a: 1-Loop Scalar (m=1e-2 M_Pl)",
+      "note": "M_UV=2m, alpha_em=1/137",
+      "abs_a3_Muv2": 1.2904552587620664e-05,
+      "abs_tilde_beta3": 6.7011364842816e-10,
+      "x_crit_w3_local": null,
+      "x_crit_w3_asym": null,
+      "x_crit_a3_local": null,
+      "dphi_schw_w3_x10": 1.2343960140164136e-10,
+      "dphi_schw_w3_x100": 2.468792028032827e-13,
+      "dphi_extrn_hyb_x10": 2.945870798497172e-11,
+      "dphi_schw_a3_x10": 1.1885542336130956e-05,
+      "dphi_schw_a3_x100": 2.3771084672261912e-06
+    },
+    {
+      "name": "Control 4b: 1-Loop Dirac e- (SM)",
+      "note": "M_UV=2m_e, SM electron",
+      "abs_a3_Muv2": 2.580910517524133e-05,
+      "abs_tilde_beta3": 5.900545143444938e-49,
+      "x_crit_w3_local": null,
+      "x_crit_w3_asym": null,
+      "x_crit_a3_local": null,
+      "dphi_schw_w3_x10": 1.0869215128921798e-49,
+      "dphi_schw_w3_x100": 2.1738430257843593e-52,
+      "dphi_extrn_hyb_x10": 2.5939247281503816e-50,
+      "dphi_schw_a3_x10": 2.377108467226191e-05,
+      "dphi_schw_a3_x100": 4.7542169344523825e-06
+    },
+    {
+      "name": "Control 4c: 1-Loop W+- Vector (SM)",
+      "note": "M_UV=2m_W, SM W+-",
+      "abs_a3_Muv2": 3.871365776286199e-05,
+      "abs_tilde_beta3": 2.189921657158106e-38,
+      "x_crit_w3_local": null,
+      "x_crit_w3_asym": null,
+      "x_crit_a3_local": null,
+      "dphi_schw_w3_x10": 4.033988221169602e-39,
+      "dphi_schw_w3_x100": 8.067976442339205e-42,
+      "dphi_extrn_hyb_x10": 9.627062925745212e-40,
+      "dphi_schw_a3_x10": 3.565662700839287e-05,
+      "dphi_schw_a3_x100": 7.131325401678574e-06
+    },
+    {
+      "name": "Control 4d: 1-Loop Scalar (e=1,m=M_Pl)",
+      "note": "M_UV=2m, e=1, m=M_Pl",
+      "abs_a3_Muv2": 0.00014072386616991359,
+      "abs_tilde_beta3": 6.701136484281599e-06,
+      "x_crit_w3_local": null,
+      "x_crit_w3_asym": null,
+      "x_crit_a3_local": null,
+      "dphi_schw_w3_x10": 1.2343960140164135e-06,
+      "dphi_schw_w3_x100": 2.468792028032827e-09,
+      "dphi_extrn_hyb_x10": 2.9458707984971723e-07,
+      "dphi_schw_a3_x10": 0.0001296115814717234,
+      "dphi_schw_a3_x100": 2.592231629434468e-05
+    },
+    {
+      "name": "Control 4e: 1-Loop Dirac (e=1,m=M_Pl)",
+      "note": "M_UV=2m, e=1, m=M_Pl",
+      "abs_a3_Muv2": 0.00028144773233982717,
+      "abs_tilde_beta3": 1.3402272968563199e-05,
+      "x_crit_w3_local": null,
+      "x_crit_w3_asym": null,
+      "x_crit_a3_local": null,
+      "dphi_schw_w3_x10": 2.468792028032827e-06,
+      "dphi_schw_w3_x100": 4.937584056065654e-09,
+      "dphi_extrn_hyb_x10": 5.891741596994345e-07,
+      "dphi_schw_a3_x10": 0.0002592231629434468,
+      "dphi_schw_a3_x100": 5.184463258868936e-05
+    },
+    {
+      "name": "Control 4f: 1-Loop Vector (e=1,m=M_Pl)",
+      "note": "M_UV=2m, e=1, m=M_Pl",
+      "abs_a3_Muv2": 0.00042217159850974073,
+      "abs_tilde_beta3": 2.01034094528448e-05,
+      "x_crit_w3_local": null,
+      "x_crit_w3_asym": null,
+      "x_crit_a3_local": null,
+      "dphi_schw_w3_x10": 3.7031880420492406e-06,
+      "dphi_schw_w3_x100": 7.406376084098481e-09,
+      "dphi_extrn_hyb_x10": 8.837612395491516e-07,
+      "dphi_schw_a3_x10": 0.0003888347444151702,
+      "dphi_schw_a3_x100": 7.776694888303404e-05
+    }
+  ]
+}

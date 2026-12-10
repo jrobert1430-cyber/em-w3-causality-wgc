@@ -1,0 +1,8 @@
+name = "em_w3_causality_wgc"
+defaultTargets = ["Master_EM_W3_Theorem", "anti_vacuity_check"]
+
+[[lean_lib]]
+name = "Master_EM_W3_Theorem"
+
+[[lean_lib]]
+name = "anti_vacuity_check"

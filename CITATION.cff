@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, Lean 4 formalization, or verification suite, please cite it as below."
+title: "Causality, Positivity, and the Weak Gravity Conjecture in Einstein-Maxwell Theory with Cubic Weyl Curvature"
+type: software
+version: "1.0.0"
+date-released: "2026-12-10"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+authors:
+  - family-names: "Roberts"
+    given-names: "Josh"
+keywords:
+  - cubic weyl curvature
+  - einstein-maxwell effective field theory
+  - weak gravity conjecture
+  - reissner-nordstrom black hole
+  - shapiro time delay
+  - cemz positivity bounds
+  - birefringence
+  - lean 4 formal verification
+abstract: >-
+  Unified O(beta_3) characterization of curved-background causality, flat-space L=10 CEMZ
+  positivity, and the extremal dyonic Weak Gravity Conjecture (WGC) in 4D Einstein-Maxwell
+  effective field theory with parity-even cubic Weyl curvature beta_3 I_1(W) and dimension-8
+  couplings (alpha_1, alpha_2, alpha_3). Combines dual independent derivations (4D covariant
+  5th-order Taylor jets and high-ell Regge-Wheeler-Zerilli master equations, agreeing to
+  5.15e-11..1.81e-8) with a zero-Mathlib Lean 4.36.0 proof archive (Master_EM_W3_Theorem.lean,
+  1,093 LOC, 24/24 public theorems, 0 sorry, plus anti_vacuity_check.lean), proving exact
+  total-derivative isotropic trace cancellation on general Reissner-Nordstrom, the exact
+  two-sided iff WGC restoration window -(1792/429 + 32*sqrt(27223)/1287)*a_2 <= B_3 <= (112/169)*a_1,
+  and strict unresolvability of pure-birefringence W^3 Shapiro advances across the macroscopic
+  L=10 CEMZ island (r_ph M_UV >= 15 Schwarzschild; >= 10 extremal RN hybrid).

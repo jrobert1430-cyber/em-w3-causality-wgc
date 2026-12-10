@@ -1,0 +1,64 @@
+{
+  "max_4x4_vs_Mhyb_err": 0.00022781251755077392,
+  "M_hyb_trace": "-4*a1 - 4*a2",
+  "C_ph_hyb_inequalities": [
+    "(3/2)|A3| <= 4*a1 + (27/8)*B3",
+    "(3/2)|A3| <= 4*a2 - (27/8)*B3"
+  ],
+  "C_ph_dec_collapse": "B3 == 0 (since gamma_{g,+} = -45/16 < 0 < +27/8 = gamma_{g,x})",
+  "witnesses": {
+    "W1_pos_B3": {
+      "vals": [
+        "0",
+        "27/16",
+        "9/4",
+        "1"
+      ],
+      "margins": [
+        "0",
+        "0"
+      ],
+      "max_hyb_eig": 2.220446049250313e-16,
+      "min_wgc": "-169/336",
+      "min_wgc_float": -0.5029761904761905
+    },
+    "W2_neg_B3": {
+      "vals": [
+        "27/32",
+        "0",
+        "0",
+        "-1"
+      ],
+      "margins": [
+        "0",
+        "27/8"
+      ],
+      "max_hyb_eig": 0.0,
+      "min_wgc": "-5/84",
+      "min_wgc_float": -0.05952380952380952
+    },
+    "W3_no_flat_pos": {
+      "vals": [
+        "-27/32",
+        "27/32",
+        "0",
+        "1"
+      ],
+      "margins": [
+        "0",
+        "0"
+      ],
+      "max_hyb_eig": 0.0,
+      "min_wgc": "-527/672",
+      "min_wgc_float": -0.7842261904761905
+    }
+  },
+  "restoration_bounds": {
+    "pos_B3_max_ratio_B3_over_a1": "112/169",
+    "pos_B3_max_ratio_float": 0.6627218934911243,
+    "neg_B3_min_ratio_a2_over_absB3_exact": "27/4 - 9*sqrt(27223)/224",
+    "neg_B3_max_ratio_absB3_over_a2_float": 8.279569585892883,
+    "mc_points_verified": 49323,
+    "mc_min_W_wgc": 0.0035172703281046783
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "item_id": "DOI-65",
+  "repo": "em-w3-causality-wgc",
+  "verified_utc": "2026-12-10T18:08:00Z",
+  "status": "CERTIFIED",
+  "blind_critic_signoff": "audit/CRITIC_G1_SIGNOFF.md (0 P0, 0 P1)",
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "file": "Master_EM_W3_Theorem.lean",
+    "sha256": "0aede1207de9184e515ae1c4d09f53174ea5d5fcf589d7c06f2402cb76f06f36",
+    "exit_code": 0,
+    "sorry_count": 0,
+    "warning_count": 0,
+    "theorem_count": 24,
+    "mathlib_dependencies": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "anti_vacuity_harness": {
+      "file": "anti_vacuity_check.lean",
+      "exit_code": 0,
+      "warning_count": 0
+    }
+  },
+  "python_verifiers": [
+    {
+      "script": "verify/verify_all_methods_1e12.py",
+      "output": "verify/results_g1a.json",
+      "exit_code": 0,
+      "summary": "4D covariant 5th-order Taylor jets vs high-ell RWZ master equations match exact closed-form rationals (rel_err 1.59e-11..3.37e-9)"
+    },
+    {
+      "script": "verify/step3_coupled_4x4_and_cones.py",
+      "output": "verify/step3_coupled_cones.json",
+      "exit_code": 0,
+      "summary": "Exact coupled hybrid cone C_ph,hyb and two-sided WGC window; 49,323/200,000 Monte Carlo points inside restored sub-cone with 0 violations"
+    },
+    {
+      "script": "verify/step4_shapiro_cemz_controls.py",
+      "output": "verify/step4_shapiro_cemz.json",
+      "exit_code": 0,
+      "summary": "L=10 CEMZ boundary crossovers & all 4 UV controls (Type II, Heterotic KK, Bosonic KLT, 1-loop s=0,1/2,1) verified"
+    }
+  ],
+  "manuscript": {
+    "tex": "paper/main.tex",
+    "bib": "paper/references.bib",
+    "pdf": "paper/main.pdf"
+  }
+}
