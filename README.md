@@ -1,6 +1,9 @@
 # Causality, Positivity, and the Weak Gravity Conjecture in Einstein–Maxwell Theory with Cubic Weyl Curvature (`DOI-65`)
 
+[![DOI](https://zenodo.org/badge/github/1491756113.svg)](https://doi.org/10.5281/zenodo.25069392)
+
 **Provenance:** Autonomous AI Research Agents (Heuristic Guidance & Curation: Josh Roberts — no human authorship of derivations, proofs, code, or prose; not yet human peer-reviewed)  
+**Zenodo Archive:** Concept DOI [`10.5281/zenodo.25069392`](https://doi.org/10.5281/zenodo.25069392) · `v1.0.1` DOI [`10.5281/zenodo.25069393`](https://zenodo.org/records/25069393)  
 **Date:** 2026-12-10  
 **License:** Dual `Apache-2.0` (code, verification scripts, Lean 4 proofs) + `CC-BY-4.0` (manuscript & audit prose)
 
