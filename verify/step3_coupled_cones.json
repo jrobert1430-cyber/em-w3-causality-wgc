@@ -5,7 +5,7 @@
     "(3/2)|A3| <= 4*a1 + (27/8)*B3",
     "(3/2)|A3| <= 4*a2 - (27/8)*B3"
   ],
-  "C_ph_dec_collapse": "B3 == 0 (since gamma_{g,+} = -45/16 < 0 < +27/8 = gamma_{g,x})",
+  "C_ph_dec_collapse": "B3 == 0 (opposite-sign invariant traces Tr_+ = -27/8 < 0 < +27/8 = Tr_x)",
   "witnesses": {
     "W1_pos_B3": {
       "vals": [

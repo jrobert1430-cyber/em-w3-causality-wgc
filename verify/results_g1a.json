@@ -22,8 +22,8 @@
     "tangential_odd_cross": "delta c_{theta,x}^2(r) = +72 * beta_3 kappa^2 * (r_s / r^5) * (16 - 19 * r_s / r)",
     "tangential_even_plus": "delta c_{theta,+}^2(r) = -144 * beta_3 kappa^2 * (r_s / r^5) * (7 - 8 * r_s / r)",
     "tangential_photon_sphere_r_eq_3M": {
-      "odd_cross": "+240 * beta_3 kappa^2 * (r_s / r_ph^5) = +(640/81) * beta_3 kappa^2 / r_s^4 = +(40/81) * beta_3 kappa^2 / M_BH^4",
-      "even_plus": "-240 * beta_3 kappa^2 * (r_s / r_ph^5) = -(640/81) * beta_3 kappa^2 / r_s^4 = -(40/81) * beta_3 kappa^2 / M_BH^4",
+      "odd_cross": "+240 * beta_3 kappa^2 * (r_s / r_ph^5) = +(2560/81) * beta_3 kappa^2 / r_s^4 = +(160/81) * beta_3 kappa^2 / (G M_BH)^4",
+      "even_plus": "-240 * beta_3 kappa^2 * (r_s / r_ph^5) = -(2560/81) * beta_3 kappa^2 / r_s^4 = -(160/81) * beta_3 kappa^2 / (G M_BH)^4",
       "exact_opposition_at_r_ph": true
     },
     "difference_birefringence": "delta c_x^2 - delta c_+^2 = +360 * beta_3 kappa^2 * (r_s / r^5) * (6 - 7 * r_s / r) * sin^2(psi)",

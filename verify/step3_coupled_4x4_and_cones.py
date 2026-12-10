@@ -3,9 +3,13 @@ Shard G1-B — Step 3: Exact Coupled 4x4 Eikonal Dispersion Matrix (h_+, h_x, A_
 and Exact Algebraic Cone Theorems (C_ph^{(W^3)} vs C_WGC^{(W^3)}).
 
 Combines:
-  - Certified Step-2 gauge-invariant W^3 shifts at extremal RN photon sphere r_ph = 2 r_ext (sin^2 psi = 1):
-      gamma_{g,+} = -45/16,  gamma_{g,x} = +27/8,  Delta_phot^{(W^3)}(th_d) = -(9/16) B_3 P_1(th_d)
-      (where B_3 = beta_3 kappa^4 / r_ext^2, common prefactor 1 / (kappa^2 r_ext^2))
+  - Certified Step-2 gauge- and duality-invariant W^3 coupled sector traces at extremal RN
+    photon sphere r_ph = 2 r_ext (sin^2 psi = 1):
+      Tr_x = +27/8,  Tr_+ = -27/8   (represented below in one convenient EOM gauge split
+      gamma_{g,+} = -45/16, gamma_{p,+} = -9/16 with gamma_{g,+} + gamma_{p,+} = -27/8;
+      individual decoupled entries are EOM representation-dependent, whereas M_hyb depends
+      strictly on the invariant sector traces Tr_x, Tr_+; B_3 = beta_3 kappa^4 / r_ext^2,
+      common prefactor 1 / (kappa^2 r_ext^2)).
   - Certified Track A3 / Critic A3 (a1, a2, A3 = kappa^2 alpha_3) photon shifts:
       Delta_phot^{(EM)}(th_d) = -4 a1 P_1(th_d) - 4 a2 P_2(th_d) + (3/2) A3 diag(+1, -1)
   - Minimal GR Gertsenshtein mixing Omega_G * R(th_d) where Omega_G = 1 / (2 k_loc r_ext)
@@ -34,11 +38,12 @@ def build_4x4_matrix(a1, a2, A3, B3, th_d, Omega_G_scaled):
     in the basis (h_+, h_x, A_+, A_x) at the extremal dyonic RN photon sphere r_ph = 2 r_ext:
       H_4x4 = [[ Delta_gg,          Omega_G_s * R(th_d) ],
                [ Omega_G_s * R^T,   Delta_phot(th_d)    ]]
-    Convention lock with Track A3 / Critic A3:
-      At th_d = 0 (pure electric): A_+ (radial dE) couples to h_+ and gets -4 a1 + (3/2) A3 - (9/16) B3;
-                                   A_x (tangential dE) couples to h_x and gets -4 a2 - (3/2) A3.
-      At th_d = pi/2 (pure magnetic): A_x couples to h_+ and gets -4 a1 - (3/2) A3 - (9/16) B3;
-                                      A_+ couples to h_x and gets -4 a2 + (3/2) A3.
+    Convention lock with Track A3 / Critic A3 (in the (-45/16, -9/16) EOM representation of Tr_+ = -27/8;
+    only the coupled trace Tr_+ = -27/8 entering M_hyb is gauge- and representation-invariant):
+      At th_d = 0 (pure electric): even-sector A_+ couples to h_+ (total W^3 trace -27/8 B3, EM -4 a1 + (3/2) A3);
+                                   odd-sector A_x couples to h_x (total W^3 trace +27/8 B3, EM -4 a2 - (3/2) A3).
+      At th_d = pi/2 (pure magnetic): A_x couples to h_+ (total W^3 trace -27/8 B3, EM -4 a1 - (3/2) A3);
+                                      A_+ couples to h_x (total W^3 trace +27/8 B3, EM -4 a2 + (3/2) A3).
       Projectors in (A_+, A_x):
         P_1(th_d) = [[c^2, -s*c], [-s*c, s^2]]  (eigenvalue 1 along (c, -s)^T = electric-aligned photon)
         P_2(th_d) = [[s^2,  s*c], [ s*c, c^2]]  (eigenvalue 1 along (s,  c)^T = magnetic-aligned photon)
@@ -53,8 +58,9 @@ def build_4x4_matrix(a1, a2, A3, B3, th_d, Omega_G_scaled):
     P2 = np.array([[s*s,  s*c], [ s*c, c*c]], dtype=np.float64)
     R = np.array([[c, -s], [s, c]], dtype=np.float64)
 
+    # EOM representation split (-45/16, -9/16) whose sum is the invariant even trace Tr_+ = -27/8:
     Delta_gg = np.array([[-45.0/16.0 * B3, 0.0], [0.0, 27.0/8.0 * B3]], dtype=np.float64)
-    Delta_phot = -4.0 * (a1 + 9.0/64.0 * B3) * P1 - 4.0 * a2 * P2 + 1.5 * A3 * np.diag([1.0, -1.0])
+    Delta_phot = -4.0 * a1 * P1 - (9.0/16.0) * B3 * P1 - 4.0 * a2 * P2 + 1.5 * A3 * np.diag([1.0, -1.0])
 
     H = np.zeros((4, 4), dtype=np.float64)
     H[:2, :2] = Delta_gg
@@ -92,8 +98,9 @@ def main():
     P1 = sp.Matrix([[c**2, -s*c], [-s*c, s**2]])
     P2 = sp.Matrix([[s**2,  s*c], [ s*c, c**2]])
     R = sp.Matrix([[c, -s], [s, c]])
+    # EOM representation split (-45/16, -9/16) summing to invariant even trace Tr_+ = -27/8
     Dgg = sp.Matrix([[-sp.Rational(45, 16)*B3, 0], [0, sp.Rational(27, 8)*B3]])
-    Dph = -4*(a1 + sp.Rational(9, 64)*B3)*P1 - 4*a2*P2 + sp.Rational(3, 2)*A3*sp.diag(1, -1)
+    Dph = -4*a1*P1 - sp.Rational(9, 16)*B3*P1 - 4*a2*P2 + sp.Rational(3, 2)*A3*sp.diag(1, -1)
     M2 = sp.simplify(Dgg + R * Dph * R.T)  # = 2 * M_hyb
     print("[SYMBOLIC 1] Exact 2 * M_hyb(th_d) = Delta_gg + R Delta_phot R^T:")
     print(f"  (0,0) = {sp.trigsimp(M2[0,0])}")
@@ -290,7 +297,7 @@ def main():
             "(3/2)|A3| <= 4*a1 + (27/8)*B3",
             "(3/2)|A3| <= 4*a2 - (27/8)*B3",
         ],
-        "C_ph_dec_collapse": "B3 == 0 (since gamma_{g,+} = -45/16 < 0 < +27/8 = gamma_{g,x})",
+        "C_ph_dec_collapse": "B3 == 0 (opposite-sign invariant traces Tr_+ = -27/8 < 0 < +27/8 = Tr_x)",
         "witnesses": {"W1_pos_B3": wit1, "W2_neg_B3": wit2, "W3_no_flat_pos": wit3},
         "restoration_bounds": {
             "pos_B3_max_ratio_B3_over_a1": "112/169",

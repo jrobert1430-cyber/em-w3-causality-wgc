@@ -1,122 +1,845 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=1in]{geometry}
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=0.88in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
 \usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
 \usepackage{microtype}
-\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!65!black,urlcolor=blue!55!black]{hyperref}
+
+\numberwithin{equation}{section}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
 \newtheorem{remark}{Remark}
 
-\title{\textbf{Causality, Positivity, and the Weak Gravity Conjecture in Einstein--Maxwell Theory with Cubic Weyl Curvature}}
-\author{Josh Roberts}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\MUV}{M_{\mathrm{UV}}}
+\newcommand{\MBH}{M_{\mathrm{BH}}}
+\newcommand{\MPl}{M_{\mathrm{Pl}}}
+\newcommand{\rext}{r_{\mathrm{ext}}}
+\newcommand{\rph}{r_{\mathrm{ph}}}
+\newcommand{\bph}{b_{\mathrm{ph}}}
+\newcommand{\Cph}{C_{\mathrm{ph,hyb}}^{(W^3)}}
+\newcommand{\CWGC}{C_{\mathrm{WGC}}^{(W^3)}}
+\newcommand{\gbar}{\bar{g}}
+
+\title{\Large\textbf{Causality, Positivity, and the Weak Gravity Conjecture in Einstein--Maxwell Theory with Cubic Weyl Curvature}}
+
+\author{Josh Roberts\thanks{Independent researcher. Reproducible verification scripts, Lean~4.36.0 proof archive, and audit records accompany this manuscript.}}
+
 \date{December 10, 2026}
 
 \begin{document}
 \maketitle
 
+\vspace{-0.6em}
+\begin{center}
+\small\textcolor{black!70}{\textbf{Subject Classes:} \texttt{hep-th} (High Energy Physics -- Theory), \texttt{gr-qc} (General Relativity and Quantum Cosmology)}
+\end{center}
+\vspace{0.4em}
+
 \begin{abstract}
-We establish a unified $O(\beta_3)$ characterization of curved-background causality, flat-space $S$-matrix positivity, and the extremal dyonic Weak Gravity Conjecture (WGC) in four-dimensional Einstein--Maxwell effective field theory (EFT) with parity-even cubic Weyl curvature $\beta_3 I_1(W)$ and dimension-8 couplings $(\alpha_1,\alpha_2,\alpha_3)$. Combining two independent derivations (4D covariant 5th-order Taylor jets and high-$\ell$ Regge--Wheeler--Zerilli master equations, agreeing to $5.15\times 10^{-11}$--$1.81\times 10^{-8}$) with a zero-Mathlib Lean~4.36.0 proof archive (\texttt{Master\_EM\_W3\_Theorem.lean}, 1,093 lines, 24/24 public theorems, 0 \texttt{sorry}, SHA-256 \texttt{0aede120\ldots}), we prove three results. First, although the local radial graviton speed shift relative to the $O(\beta_3)$-corrected background metric $\bar g$ is nonzero in the bulk ($r^4\delta c_r^2 = -96 f_0(3x-10y)$, matching de~Rham--Francfort--Zhang as $r_Q\to 0$ and vanishing at every horizon $f_0=0$), the isotropic average of the basis- and duality-invariant coupled hybrid sector traces $(\operatorname{Tr}_\times,\operatorname{Tr}_+)$ is an exact total radial derivative on general Reissner--Nordstr\"om (RN), enforcing $\Delta T_+^{\mathrm{pure}}(b)\equiv -\Delta T_\times^{\mathrm{pure}}(b)$ on Schwarzschild and $\Delta T_{\mathrm{hyb},\times}^{\mathrm{pure}}(b)+\Delta T_{\mathrm{hyb},+}^{\mathrm{pure}}(b)\equiv 0$ on general RN. Second, at the extremal dyonic RN photon sphere ($r_{\mathrm{ph}}=2r_{\mathrm{ext}}$), the coupled traces $(\operatorname{Tr}_\times,\operatorname{Tr}_+)=(+\frac{27}{8},-\frac{27}{8})$ define the exact grazing-orbit ($b\to b_{\mathrm{ph}}^+$, $C_{\log}\ge 0$) hybrid causality cone $C_{\mathrm{ph,hyb}}^{(W^3)}$; we prove $C_{\mathrm{ph,hyb}}^{(W^3)}\not\subseteq C_{\mathrm{WGC}}^{(W^3)}$ for both signs of $B_3\neq 0$, and establish the exact two-sided necessary and sufficient WGC restoration window $-(\frac{1792}{429}+\frac{32\sqrt{27223}}{1287})a_2 \le B_3 \le \frac{112}{169}a_1$ (full iff certified in Lean). Third, at the $L=10$ flat-space CEMZ positivity boundary ($|\alpha_3 M_{\mathrm{UV}}^2|\le 5.0720$, $|\tilde\beta_3|\le 7.10037$), pure-birefringence $W^3$ Shapiro advances relative to $\bar g$ are strictly unresolvable throughout the macroscopic EFT regime ($r_{\mathrm{ph}}M_{\mathrm{UV}}\ge 15$ on Schwarzschild, $x_{\mathrm{crit}}=14.7144$; $\ge 10$ on extremal RN hybrid, $x_{\mathrm{crit}}=9.2483$). All four physical UV controls pass within their EFT validity domains.
+We establish a unified, self-contained $O(\beta_3)$ characterization of curved-background black-hole causality, flat-space $S$-matrix positivity, and the extremal dyonic Weak Gravity Conjecture (WGC) in four-dimensional Einstein--Maxwell effective field theory (EFT) augmented by parity-even cubic Weyl curvature $\beta_3 I_1(W)$ and dimension-8 photon--graviton operators $(\alpha_1,\alpha_2,\alpha_3)$. Combining two independent linear-perturbation frameworks---pure 4D covariant 5th-order Taylor jets and high-$\ell$ Regge--Wheeler--Zerilli master equations, agreeing to $5.15\times 10^{-11}$--$1.81\times 10^{-8}$---with a zero-Mathlib Lean~4.36.0 proof archive (\texttt{Master\_EM\_W3\_Theorem.lean}, 1,093 lines, 24/24 public theorems, 0 \texttt{sorry}, verified non-vacuous), we prove four main results.
+\begin{enumerate}
+  \item \textbf{Total-Derivative Duality and Resolution of the Radial Speed Paradox:} Relative to the $O(\beta_3)$-corrected background null cone $\gbar$, the local radial graviton speed shift is strictly nonzero in the bulk ($r^4\delta c_r^2 = -96 f_0(3x-10y)$, matching de~Rham--Francfort--Zhang as $r_Q\to 0$, vanishing at every horizon $f_0=0$, and changing sign at $r=\frac{5}{3}\rext$ on extremal Reissner--Nordstr\"om). Nevertheless, for every general Reissner--Nordstr\"om (RN) background and every impact parameter $b>\bph$, the isotropic average of the basis- and electric--magnetic duality-invariant coupled hybrid sector traces $(\Tr_\times,\Tr_+)$ is an exact total radial derivative, enforcing exact opposite-sign asymptotic birefringence $\Delta T_+^{\mathrm{pure}}(b)\equiv -\Delta T_\times^{\mathrm{pure}}(b)$ on Schwarzschild and $\Delta T_{\mathrm{hyb},\times}^{\mathrm{pure}}(b)+\Delta T_{\mathrm{hyb},+}^{\mathrm{pure}}(b)\equiv 0$ on general RN.
+  \item \textbf{Grazing-Orbit Hybrid Causality Cone:} At the extremal dyonic RN photon sphere ($\rph = 2\rext$), the gauge- and duality-invariant coupled hybrid sector traces $(\Tr_\times,\Tr_+)=(+\frac{27}{8},-\frac{27}{8})$ yield an exact $2\times 2$ grazing-orbit ($b\to\bph^+$, $C_{\log}\ge 0$) dispersion matrix whose negative semidefiniteness across all dyonic angles $\theta_d$ is bidirectionally equivalent to the cone $\Cph: \frac{3}{2}|A_3| \le \min(4a_1+\frac{27}{8}B_3,\, 4a_2-\frac{27}{8}B_3)$.
+  \item \textbf{Two-Sided WGC Obstruction and Sharp IFF Restoration Window:} Even imposing flat-space positivity $a_1,a_2\ge 0$, grazing-orbit causality fails to imply the extremal dyonic WGC for \emph{both} signs of $B_3\neq 0$. Inside $\Cph\cap\{a_1,a_2\ge 0\}$, the extremal dyonic WGC holds for all $\theta_d$ \emph{if and only if}
+  \[
+    -\!\left(\frac{1792}{429}+\frac{32\sqrt{27223}}{1287}\right)a_2 \;\le\; B_3 \;\le\; +\frac{112}{169}\,a_1 \qquad (-8.27957\,a_2 \le B_3 \le +0.66272\,a_1),
+  \]
+  with both sufficiency and strict necessity machine-checked in Lean~4.36.0.
+  \item \textbf{Flat-Space CEMZ Positivity Dominance and UV Controls:} At the $L=10$ flat-space CEMZ positivity boundary ($|\alpha_3\MUV^2|\le 5.0720$, $|\tilde\beta_3|\le 7.10037$), pure-birefringence $W^3$ Shapiro advances relative to $\gbar$ remain strictly unresolvable ($\Delta\Phi < 1$) throughout the macroscopic EFT regime ($\rph\MUV\ge 15$ on Schwarzschild, $x_{\mathrm{crit}}=14.7144$; $\ge 10$ on extremal RN hybrid, $x_{\mathrm{crit}}=9.2483$). By contrast, uncompensated $\alpha_3 WFF$ remains resolvable up to $x_{\mathrm{crit}}\approx 92$ under the physical local cutoff $\omega_{\mathrm{loc}}\le\MUV$. All four physical UV controls (Type~II superstring, heterotic KK graviphoton, bosonic string KLT, and 1-loop charged matter of spins $s=0,\frac{1}{2},1$) satisfy our bounds within their EFT domains.
+\end{enumerate}
 \end{abstract}
 
-\section{Introduction and Scope Boundaries}
-Higher-derivative corrections to four-dimensional Einstein--Maxwell theory probe the interplay between ultraviolet (UV) causality, dispersion positivity, and extremal black-hole thermodynamics. Three open questions motivate this work: (1) reconciling the nonzero local radial speed shift $\delta c_r^2(r)$ of cubic Weyl curvature $W^3$ on Schwarzschild~\cite{dRFZ2020} with exact opposite-sign asymptotic birefringence; (2) determining the exact gauge- and electric--magnetic duality-invariant coupled hybrid causality cone on extremal dyonic Reissner--Nordstr\"om (RN) black holes and its exact containment inside the Weak Gravity Conjecture (WGC) cone; and (3) determining whether macroscopic black-hole grazing-orbit Shapiro advances tighten flat-space $L=10$ CEMZ positivity bounds~\cite{CEMZ2014,CaronHuot2022}.
+\newpage
+\hrule
+\vspace{-0.4em}
+{\small\tableofcontents}
+\vspace{0.5em}
+\hrule
+\vspace{0.8em}
 
-\paragraph{Action and Conventions.}
-In signature $(-,+,+,+)$ with $\kappa^2=8\pi G=M_{\mathrm{Pl}}^{-2}$, black-hole mass $M_{\mathrm{BH}}$ (in $G=1$ units where $r_s=2GM_{\mathrm{BH}}$ and extremal RN horizon $r_{\mathrm{ext}}=GM_{\mathrm{BH}}$), and EFT UV cutoff $M_{\mathrm{UV}}$:
-\begin{equation}
-\mathcal{L} = \frac{1}{2\kappa^2}R - \frac{1}{4}F_{\mu\nu}F^{\mu\nu} + \alpha_1 (F^2)^2 + \alpha_2 (F\tilde F)^2 + \alpha_3 W_{\mu\nu\rho\sigma}F^{\mu\nu}F^{\rho\sigma} + \beta_3 I_1(W),
-\end{equation}
-where $I_1(W)\equiv W_{\mu\nu}{}^{\rho\sigma}W_{\rho\sigma}{}^{\alpha\beta}W_{\alpha\beta}{}^{\mu\nu}$, $c_{R^3}\equiv 2\kappa^2\beta_3$, and $\tilde\beta_3\equiv \beta_3\kappa^2 M_{\mathrm{UV}}^4=\frac{1}{2}c_{R^3}M_{\mathrm{UV}}^4$. On static spherical RN ($ds^2=-N^2 f dt^2 + f^{-1}dr^2 + r^2 d\Omega^2$, $f_0=1-x+y$, $x=r_s/r$, $y=r_Q^2/r^2$), the Weyl scalar is $C_W=(x-2y)/r^2$ and $I_1(W)=12C_W^3$.
+%==============================================================================
+\section{Introduction, Motivation, and Scope Boundaries}
+\label{sec:intro}
+%==============================================================================
 
-\paragraph{Explicit Scope Boundaries.}
-Three boundaries are fixed upfront: (i) In the coupled RN hybrid regime ($\Omega_G\gg |\Delta_{W^3}|$), individual decoupled photon/graviton entries $(\gamma_g,\gamma_p)$ are unobservable and representation-dependent under $(k^2)^2 h^2$ equations-of-motion reduction; only the coupled sector traces $(\operatorname{Tr}_\times,\operatorname{Tr}_+)$ are certified EFT observables. (ii) $C_{\mathrm{ph,hyb}}^{(W^3)}$ is strictly the \emph{asymptotic grazing-orbit} ($b\to b_{\mathrm{ph}}^+$, $C_{\log}\ge 0$) causality cone, not a pointwise local $(r,\psi)$ subluminality cone (which collapses to $B_3=0$ due to the radial sign flip at $r=\frac{5}{3}r_{\mathrm{ext}}$). (iii) Spinning Kerr--Newman ($\chi\neq 0$) and $O(\beta_3^2)$ / $W^4$ operators lie outside this $O(\beta_3)$ static spherical analysis.
+Effective field theory (EFT) corrections to four-dimensional Einstein--Maxwell gravity encode the leading infrared (IR) imprints of consistent ultraviolet (UV) quantum gravity in black-hole thermodynamics, photon-ring dispersion, and gravitational-wave scattering. Over the past two decades, three distinct consistency principles have been developed to carve out the space of healthy gravitational EFTs: (i) flat-space $S$-matrix analyticity, unitarity, and shockwave causality~\cite{Adams2006,CEMZ2014,CaronHuot2022}; (ii) black-hole thermodynamics and the Weak Gravity Conjecture (WGC)~\cite{AMNV2007,KMP2007,CLR2018,Andriolo2018,HNS2019,ReallSantos2019,BLS2019,CLR2019,Loges2020,AHLR2021,HMRV2022,Harlow2023}; and (iii) curved-spacetime propagation causality around black holes~\cite{DrummondHathrell1980,HollowoodShore2008,dRFZ2020,dRT2020,dRTZ2022,CdRPT2022,Melville2024}.
 
-\section{Exact Backgrounds and General RN Total-Derivative Duality}
-Around Ricci-flat Schwarzschild, $I_1(R)-I_1(W)=\frac{1}{2}R K_W + O(\mathrm{Ric}^2)$ ($K_W=12r_s^2/r^6$), so $g^{(R^3)}_{\mu\nu}=(1+\beta_3\kappa^2 K_W)g^{(W^3)}_{\mu\nu}+O(\beta_3^2)$ and all null-cone birefringence speeds and asymptotic Shapiro delays coincide for $W^3$ and $R^3$. On general RN, exact integration of the four Einstein--Maxwell+$W^3$ background equations ($0$ symbolic residual; $8.62\times 10^{-13}$ 4D Taylor jet) gives:
-\begin{align}
-\delta B(r) &= \frac{2\beta_3\kappa^2}{21 r^{10}}\Big(378 r^4 r_s^2 - 2016 r^3 r_Q^2 r_s - 336 r^3 r_s^3 + 2520 r^2 r_Q^4 \nonumber\\
-&\qquad\qquad\quad + 2124 r^2 r_Q^2 r_s^2 - 3969 r r_Q^4 r_s + 2128 r_Q^6\Big),\\
-\delta N(r) &= -\frac{6\beta_3\kappa^2}{7 r^8}\big(14 r^2 r_s^2 - 80 r r_Q^2 r_s + 105 r_Q^4\big), \qquad \delta A = \delta B + 2f_0\delta N.
-\end{align}
-At the extremal RN horizon ($r=r_{\mathrm{ext}}$), $\delta A=\delta B=-\frac{4}{21}\beta_3\kappa^2/r_{\mathrm{ext}}^4$, fixing the exact isotropic WGC shift $+\frac{2\beta_3\kappa^2}{21r_{\mathrm{ext}}^4}$.
+While the purely dimension-8 Einstein--Maxwell sector---governed by $(F^2)^2$, $(F\tilde F)^2$, and $W_{\mu\nu\rho\sigma}F^{\mu\nu}F^{\rho\sigma}$---is now sharply understood~\cite{CLR2018,CLR2019,HNS2019,BLS2019,AHLR2021,HMRV2022}, including the leading parity-even purely gravitational dimension-6 operator, cubic Weyl curvature $\beta_3 I_1(W) = \beta_3 W_{\mu\nu}{}^{\rho\sigma} W_{\rho\sigma}{}^{\alpha\beta} W_{\alpha\beta}{}^{\mu\nu}$~\cite{MetsaevTseytlin1987,EGHS2017,Cano2019}, introduces qualitatively new subtleties. Because $W^3$ modifies both the background black-hole geometry at $O(\beta_3\kappa^2)$ and the linearized four-derivative kinetic operators of coupled metric and electromagnetic perturbations, three foundational questions have remained unresolved or contested in the literature:
 
-Linearizing the covariant field equation $G_{\mu\nu}+2\beta_3\kappa^2\mathcal{E}_{\mu\nu}=0$ via two independent engines---Method~1 (4D covariant 5th-order 2D Taylor jet including the $O(\omega^2)$ conformal trace shift and $O(\omega^1)$ longitudinal metric response) and Method~2 (high-$\ell$ odd Regge--Wheeler and even Martel--Poisson/Zerilli master equations, $\ell\in\{200,400,800\}$)---yields mutual agreement to $5.15\times 10^{-11}$--$1.81\times 10^{-8}$ across 24 angular test points and proves:
-
-\begin{theorem}[General RN Hybrid Sector Traces and Total-Derivative Duality; Lean \texttt{1a}--\texttt{1d}]
-In units of $\beta_3\kappa^2/r^4$ relative to the $O(\beta_3)$-corrected background null cone $\bar g$, the basis- and duality-invariant coupled hybrid sector traces are
-\begin{equation*}
-r^4\operatorname{Tr}_\times = -96 f_0(3x-10y) + 24\big(60x-174y-69x^2+277xy-224y^2\big)\sin^2\psi,
-\end{equation*}
-\begin{equation}
-r^4\operatorname{Tr}_+ = -96 f_0(3x-10y) + 24\big(-30x+78y+36x^2-137xy+112y^2\big)\sin^2\psi.
-\end{equation}
-For all $(r_s,r_Q)$ and all $b>b_{\mathrm{ph}}$, their isotropic average is an exact total radial derivative:
-\begin{equation}
-\frac{\frac{1}{2}\big(\operatorname{Tr}_\times+\operatorname{Tr}_+\big)}{f_0\sqrt{1-f_0 b^2/r^2}} \equiv \frac{d}{dr}\!\left[\beta_3\kappa^2\left(\frac{72 r_s}{r^4}-\frac{192 r_Q^2}{r^5}\right)\sqrt{1-\frac{f_0 b^2}{r^2}}\right].
-\end{equation}
-Hence $\Delta T_+^{\mathrm{pure}}(b)\equiv -\Delta T_\times^{\mathrm{pure}}(b)$ on Schwarzschild and $\Delta T_{\mathrm{hyb},\times}^{\mathrm{pure}}(b)+\Delta T_{\mathrm{hyb},+}^{\mathrm{pure}}(b)\equiv 0$ on general RN. At the photon spheres: $\delta c_{\theta,\times}^2(3M)=-\delta c_{\theta,+}^2(3M)=+\frac{160}{81}\beta_3\kappa^2/(GM_{\mathrm{BH}})^4$ (Schwarzschild) and $(\operatorname{Tr}_\times,\operatorname{Tr}_+)=(+\frac{27}{8},-\frac{27}{8})$ (extremal RN).
-\end{theorem}
-
-On Schwarzschild, exact eikonal integration (quadrature relative error $\le 1.2\times 10^{-5}$) gives fixed-$b$ pure-birefringence delays $\Delta T_{\times,+}^{\mathrm{pure}}(b)=\mp(576\frac{r_s}{b^4}+\frac{1575\pi}{4}\frac{r_s^2}{b^5})\beta_3\kappa^2$ with grazing logarithmic slope $C_{\log}=\mp\frac{80\sqrt{3}}{27}\beta_3\kappa^2/(GM_{\mathrm{BH}})^3$, plus background null-ray shift $-\frac{27\pi}{8}\frac{r_s^2}{b^5}\beta_3\kappa^2$ ($C_{\log}=-\frac{40\sqrt{3}}{243}\beta_3\kappa^2/(GM_{\mathrm{BH}})^3$).
-
-\section{Grazing-Orbit Hybrid Causality Cone and Sharp WGC Inclusion Window}
-At the extremal dyonic RN photon sphere ($r_{\mathrm{ph}}=2r_{\mathrm{ext}}$, $\sin^2\psi=1$), set $a_{1,2}=\alpha_{1,2}$, $A_3=\kappa^2\alpha_3$, and $B_3=\beta_3\kappa^4/r_{\mathrm{ext}}^2$. Block diagonalization of the $4\times 4$ photon--graviton system in the EFT hybrid regime $\Omega_G\gg |\Delta|$ (verified to $3\times 10^{-5}$ over 64 dyonic angles $\theta_d$) produces:
-\begin{equation}
-2\kappa^2 r_{\mathrm{ext}}^2\,\mathbf{M}_{\mathrm{hyb}}(\theta_d) = \begin{pmatrix} -4a_1-\frac{27}{8}B_3+\frac{3}{2}A_3\cos 2\theta_d & \frac{3}{2}A_3\sin 2\theta_d \\ \frac{3}{2}A_3\sin 2\theta_d & -4a_2+\frac{27}{8}B_3-\frac{3}{2}A_3\cos 2\theta_d \end{pmatrix}.
-\end{equation}
-
-\begin{theorem}[Grazing-Orbit Cone Equivalence and Sharp Two-Sided WGC Window; Lean \texttt{2a}--\texttt{3g}]
 \begin{enumerate}
-\item $\mathbf{M}_{\mathrm{hyb}}(\theta_d)\preceq 0$ for all $\theta_d$ holds if and only if $(a_1,a_2,A_3,B_3)$ lies in the grazing-orbit hybrid causality cone
-\begin{equation}
-C_{\mathrm{ph,hyb}}^{(W^3)}:\qquad \frac{3}{2}|A_3| \le 4a_1 + \frac{27}{8}B_3 \;\wedge\; \frac{3}{2}|A_3| \le 4a_2 - \frac{27}{8}B_3.
-\end{equation}
-\item Against the extremal dyonic RN WGC inequality $\mathcal{W}^{(W^3)}(\theta_d)=a_1\cos^2 2\theta_d+a_2\sin^2 2\theta_d-\frac{1}{4}A_3\cos 2\theta_d+\frac{5}{84}B_3\ge 0$, we have $C_{\mathrm{ph,hyb}}^{(W^3)}\not\subseteq C_{\mathrm{WGC}}^{(W^3)}$ for both $B_3>0$ (witness $(0,\frac{27}{16},\frac{9}{4},+1)\implies \mathcal{W}(0)=-\frac{169}{336}<0$) and $B_3<0$ (witness $(\frac{27}{32},0,0,-1)\implies \mathcal{W}(\frac{\pi}{4})=-\frac{5}{84}<0$).
-\item Within $C_{\mathrm{ph,hyb}}^{(W^3)}\cap\{a_1,a_2\ge 0\}$, the extremal dyonic RN WGC holds for all $\theta_d$ \textbf{if and only if}
-\begin{equation}
--\left(\frac{1792}{429} + \frac{32\sqrt{27223}}{1287}\right)a_2 \;\le\; B_3 \;\le\; +\frac{112}{169}a_1 \qquad (-8.27957\,a_2 \le B_3 \le +0.66272\,a_1).
-\end{equation}
+  \item \textbf{The Local vs.\ Asymptotic Radial Speed Paradox:} Local covariant and high-$\ell$ perturbation calculations on Schwarzschild~\cite{dRFZ2020,dRTZ2022,Melville2024} exhibit a strictly nonzero local radial graviton speed shift $\delta c_r^2(r) \propto f_0(r)\, r_s / r^5$ generated by $W^3$. On the other hand, asymptotic eikonal scattering calculations~\cite{ABDT2020} find strictly opposite-sign graviton birefringence at leading post-Minkowskian (PM) order. Does a nonzero local radial shift produce an isotropic Shapiro time advance, or does it integrate to zero as a pure radial coordinate redefinition of the effective graviton metric?
+  \item \textbf{Curved Causality vs.\ the Extremal Dyonic WGC with $W^3$:} In pure dimension-8 Einstein--Maxwell EFT ($\beta_3 = 0$), grazing-orbit causality at the extremal dyonic Reissner--Nordstr\"om (RN) photon sphere implies the extremal dyonic WGC~\cite{AHLR2021,dRTZ2022}. When dimension-6 $W^3$ is active, naive Riemann-normal-coordinate (RNC) truncations omit both $\nabla^2\bar W$ terms and background metric backreaction $\delta\gbar$, producing wrong-sign photon-sphere speed shifts. What is the exact gauge- and electric--magnetic duality-invariant coupled hybrid causality cone at $\rph = 2\rext$, and under what exact conditions does it still imply the dyonic WGC?
+  \item \textbf{Curved Black-Hole Shapiro Resolvability vs.\ Flat-Space CEMZ Positivity:} Shockwave causality~\cite{CEMZ2014} and dispersive $S$-matrix bootstrap bounds at spin cutoff $L=10$~\cite{CaronHuot2022} constrain the dimensionless couplings to $|\alpha_3\MUV^2|\le 5.0720$ and $|\tilde\beta_3|\le 7.10037$. Can macroscopic black-hole grazing orbits ($\rph\MUV \gg 1$) resolve a $W^3$ Shapiro time advance ($\Delta\Phi = \omega|\Delta T|\ge 1$) inside the $L=10$ CEMZ positivity island and thereby tighten flat-space bounds, or does flat-space positivity already guarantee macroscopic unresolvability?
 \end{enumerate}
-\end{theorem}
 
-\section{CEMZ Positivity Dominance and UV Control Suite}
-With parabolic-barrier Kemble localization $\Delta b\gtrsim 1/\omega$, the pure-birefringence Shapiro resolvability threshold $\frac{C_{\mathrm{eff}}}{x^p}\ln(k_b x)=1$ ($x\equiv r_{\mathrm{ph}}M_{\mathrm{UV}}$) is solved by $x_{\mathrm{crit}}=k_b^{-1}\exp[-\frac{1}{p}W_{-1}(-p/(C_{\mathrm{eff}}k_b^p))]$.
+In this paper we resolve all three questions completely at $O(\beta_3)$ on static, spherically symmetric Schwarzschild and general dyonic Reissner--Nordstr\"om black holes. Every analytical expression is cross-checked by two completely independent perturbation engines---pure 4D covariant 5th-order Taylor jets (zero spherical harmonics) and high-$\ell$ Regge--Wheeler--Zerilli (RWZ) master equations~\cite{ReggeWheeler1957,Zerilli1970,MartelPoisson2005}---and every algebraic identity, cone equivalence, WGC inclusion/obstruction, and cubic Shapiro unresolvability bound is machine-checked in a standalone, zero-Mathlib Lean~4.36.0~\cite{MouraUllrich2021} formal archive (\texttt{Master\_EM\_W3\_Theorem.lean}, 24/24 public theorems, 0 \texttt{sorry}).
 
-\begin{theorem}[CEMZ Positivity Implies Macroscopic $W^3$ Unresolvability; Lean \texttt{4a}--\texttt{5d}]
-At the $L=10$ flat-space CEMZ positivity boundary ($|\alpha_3 M_{\mathrm{UV}}^2|\le 5.0720$, $|\tilde\beta_3|\le 7.10037$), pure-birefringence $W^3$ advances relative to $\bar g$ satisfy $\Delta\Phi<1$ for all $x\ge 15$ on Schwarzschild ($x_{\mathrm{crit}}=14.7144$ asymptotic, $11.0987$ local) and all $x\ge 10$ on extremal RN hybrid ($x_{\mathrm{crit}}=9.2483$ asymptotic, $6.2944$ local).
-\end{theorem}
+\subsection{Explicit Scope Boundaries}
+\label{sec:scope}
+
+To prevent misapplication of our theorems outside their certified regime, we fix three scope boundaries upfront:
+\begin{enumerate}
+  \item \textbf{Gauge- and Duality-Invariant Observables Only:} In the physical EFT hybrid regime on charged RN black holes, where minimal GR Gertsenshtein photon--graviton mixing~\cite{Gertsenshtein1962} dominates higher-derivative splittings ($\Omega_G \gg |\Delta_{W^3}|$), individual decoupled graviton-versus-photon entries $(\gamma_g, \gamma_p)$ are physically unobservable and representation-dependent under $(k^2)^2 h^2$ equations-of-motion (EOM) reduction (Section~\ref{sec:rep_disclosure}). Accordingly, our theorems certify strictly the basis- and electric--magnetic duality-invariant coupled sector traces $(\Tr_\times, \Tr_+)$, explicitly discarding any standalone rank-1 photon-shift interpretation.
+  \item \textbf{Asymptotic Grazing-Orbit Cone vs.\ Pointwise Local Subluminality:} The coupled hybrid cone $\Cph$ derived in Section~\ref{sec:cones} is strictly the \emph{asymptotic grazing-orbit} ($b\to\bph^+$, $C_{\log}\ge 0$) causality cone, which is invariant under radial diffeomorphisms ($g'(\rph)=0$). By contrast, demanding pointwise local subluminality at every $(r,\psi)$ collapses to $B_3 = 0$ identically because $\delta c_r^2(r)$ flips sign at $r=\frac{5}{3}\rext$ and $2\mathbf{M}_{\mathrm{hyb}}\to -\frac{3}{4}B_3\mathbf{I}_2 \succ 0$ as $\sin^2\psi\to 0^+$ for $B_3 < 0$.
+  \item \textbf{Static Spherical $O(\beta_3)$ Domain:} Spinning Kerr--Newman geometries ($\chi\neq 0$), $O(\beta_3^2)$ nonlinearities, dimension-8 quartic Weyl operators ($W^4$), and non-perturbative UV matching beyond tree-level string KLT and 1-loop charged-matter integration lie outside the proved scope of the present work.
+\end{enumerate}
+
+%==============================================================================
+\section{Action, Conventions, and Exact \texorpdfstring{$O(\beta_3)$}{O(beta3)} Backgrounds}
+\label{sec:backgrounds}
+%==============================================================================
+
+\subsection{Effective Action and Cross-Literature Dictionary}
+\label{sec:action}
+
+We work in four spacetime dimensions with mostly-plus metric signature $(-,+,+,+)$ and gravitational coupling $\kappa^2 = 8\pi G = \MPl^{-2}$. Throughout this paper we strictly distinguish the black-hole mass $\MBH$---writing formulas in $G=1$ geometric units where $r_s = 2G\MBH$ and the extremal RN horizon is $\rext = G\MBH$, and restoring explicit factors of $G\MBH$ in dimensionful results---from the EFT ultraviolet cutoff $\MUV$. The parity-even Einstein--Maxwell effective Lagrangian through dimension-6 gravity and dimension-8 Maxwell/mixed curvature operators is
+\begin{equation}
+  \mathcal{L} = \frac{1}{2\kappa^2}\,R - \frac{1}{4}F_{\mu\nu}F^{\mu\nu}
+  + \alpha_1 (F_{\mu\nu}F^{\mu\nu})^2
+  + \alpha_2 (F_{\mu\nu}\tilde{F}^{\mu\nu})^2
+  + \alpha_3 W_{\mu\nu\rho\sigma}F^{\mu\nu}F^{\rho\sigma}
+  + \beta_3 I_1(W),
+  \label{eq:action}
+\end{equation}
+where $\tilde{F}^{\mu\nu} = \frac{1}{2}\epsilon^{\mu\nu\rho\sigma}F_{\rho\sigma}$ and the parity-even cubic Weyl invariant is
+\begin{equation}
+  I_1(W) \equiv W_{\mu\nu}{}^{\rho\sigma} W_{\rho\sigma}{}^{\alpha\beta} W_{\alpha\beta}{}^{\mu\nu}.
+  \label{eq:I1_def}
+\end{equation}
+We define the dimensionful and dimensionless cubic couplings
+\begin{equation}
+  c_{R^3} \equiv 2\kappa^2\beta_3, \qquad
+  \tilde\beta_3 \equiv \beta_3\kappa^2 \MUV^4 = \frac{1}{2}\,c_{R^3}\MUV^4,
+  \label{eq:couplings}
+\end{equation}
+and, for the extremal dyonic RN photon-sphere analysis at $\rph = 2\rext$, the uniform-dimension ($M^{-4}$) normalized EFT parameters
+\begin{equation}
+  a_1 \equiv \alpha_1, \qquad
+  a_2 \equiv \alpha_2, \qquad
+  A_3 \equiv \kappa^2\alpha_3, \qquad
+  B_3 \equiv \frac{\beta_3\kappa^4}{\rext^2}.
+  \label{eq:norm_couplings}
+\end{equation}
+Table~\ref{tab:conventions} summarizes our conventions and provides an exact cross-literature dictionary locking signs and normalization factors against prior cubic-gravity references.
 
 \begin{table}[ht]
 \centering
 \footnotesize
-\begin{tabular}{@{}lcccc@{}}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
 \toprule
-Regime / UV Control & $|\alpha_3 M_{\mathrm{UV}}^2|$ & $|\tilde\beta_3|$ & $x_{\mathrm{crit}}(W^3)$ (as./loc.) & $x_{\mathrm{crit}}(\alpha_3)$ (as./loc.) \\
+Quantity / Reference & Symbol in Literature & Exact Equivalence in Our Conventions \\
 \midrule
-$L=10$ CEMZ Max (Schw) & $5.0720$ & $7.10037$ & $14.71 / 11.10$ & $206.63 / 91.66$ \\
-$L=10$ CEMZ Max (ExtRN hyb) & $5.0720$ & $7.10037$ & $9.25 / 6.29$ & $270.92 / 98.85$ \\
-Control 1: Type II Superstring & $0$ & $0$ & NEVER & NEVER \\
-Control 2: Heterotic KK & $0.500$ & $0$ & NEVER & $9.81 /$ NEVER \\
-Control 3: Bosonic String KLT & $0$ & $1/6$ & $3.46 / 2.18$ & NEVER \\
-Control 4: 1-Loop ($s=0,\frac{1}{2},1$) & $\le 4.2\times 10^{-4}$ & $\le 2.0\times 10^{-5}$ & NEVER & NEVER \\
+Metric signature & $(-,+,+,+)$ & $\kappa^2 = 8\pi G = \MPl^{-2}$, $r_s = 2G\MBH$, $\rext = G\MBH$ \\
+Static spherical metric & $ds^2 = -A\,dt^2 + B^{-1}dr^2 + r^2 d\Omega^2$ & $A = N^2 f$, $B = f$, $f_0 = 1 - x + y$ \\
+Dimensionless radii & $x \equiv r_s/r$, $y \equiv r_Q^2/r^2$ & $C_W = (x - 2y)/r^2$, $I_1(W) = +12\,C_W^3$ \\
+de~Rham--Francfort--Zhang~\cite{dRFZ2020} & $(2d_9+d_{10})/(M^2\MPl^2)$, $d_{58}/(M^2\MPl^2)$ ($M$: EFT scale) & $+c_{R^3} = +2\beta_3\kappa^2$, $-c_{R^3} = -2\beta_3\kappa^2$ \\
+de~Rham--Tolley--Zhang~\cite{dRTZ2022} & $b_1 / \Lambda^4$ & $+c_{R^3} = +2\beta_3\kappa^2$ \\
+Melville~\cite{Melville2024} & $b_1 / \Lambda^4$ & $+c_{R^3} = +2\beta_3\kappa^2$ \\
+Cano--Ruip\'erez~\cite{Cano2019} & $\lambda_{\mathrm{ev}}\ell^4$ & $+c_{R^3} = +2\beta_3\kappa^2$ \\
+Accettulli Huber et al.~\cite{ABDT2020} & $\alpha'^2 / 48$ & $+c_{R^3} = +2\beta_3\kappa^2$ \\
+Endlich et al.~\cite{EGHS2017} & $\tilde{c}_3$ (in $(+,-,-,-)$ sign mapping) & $-c_{R^3} = -2\beta_3\kappa^2$ \\
+Caron-Huot et al.~\cite{CaronHuot2022} ($L=10$) & $|\alpha_3\MUV^2|\le 5.0720$, $|\tilde\beta_3|\le 7.10037$ & Direct match via Eq.~\eqref{eq:couplings} \\
 \bottomrule
-\end{tabular}
-\caption{Exact Lambert-$W$ pure-birefringence Shapiro resolvability crossovers relative to $\bar g$. For Control~2 (Heterotic KK), the physical local cutoff $\omega_{\mathrm{loc}}\le M_{\mathrm{UV}}$ gives peak $\Delta\Phi=0.736<1$ ($\Delta\Phi(10)=0.461$); for Control~4 on ExtRN at $x=10$, light charged matter lies outside the Schwinger EFT bound $eE_0\ll m^2$, while Schwarzschild ($E_0=0$) remains strictly valid.}
+\end{tabular}}
+\caption{Locked conventions and cross-literature dictionary for cubic curvature couplings. Every factor of $2$ and relative sign has been independently verified against background metric perturbations, photon-sphere frequency shifts, and 1PM Shapiro delays.}
+\label{tab:conventions}
 \end{table}
 
-\section{Formal Verification Certificate and Trust Boundary}
-The standalone Lean~4.36.0 file \texttt{Master\_EM\_W3\_Theorem.lean} (1,093 lines, 0 Mathlib, SHA-256 \texttt{0aede1207de9184e} \texttt{515ae1c4d09f5317} \texttt{4ea5d5fcf589d7c0} \texttt{6f2402cb76f06f36}) compiles cleanly (exit~0, 0 warnings, 0 \texttt{sorry}, standard axioms only across all 24/24 public theorems), with companion \texttt{anti\_vacuity\_check.lean} instantiating all 24/24 theorems on concrete witnesses. The kernel verifies all exact integer/rational polynomial identities, grazing-orbit cone equivalence on Pythagorean triples, full two-sided WGC obstruction and IFF sharpness, and cubic dominance of Shapiro unresolvability from six rational concavity anchors ($\ln 26<3.26,\ldots,\ln 3<1.10$); the 4D covariant field-equation extraction, calculus differentiation, $\mathbb{Q}\to\mathbb{R}$ density lifting, and $L=10$ CEMZ SDP inputs are verified independently via Python/SymPy and Blind Critic sign-off.
+Varying the purely gravitational part of Eq.~\eqref{eq:action} yields the covariant Einstein--$W^3$ field equation
+\begin{equation}
+  G_{\mu\nu} + 2\beta_3\kappa^2\,\mathcal{E}_{\mu\nu} = \kappa^2 T_{\mu\nu},
+  \label{eq:eom_cov}
+\end{equation}
+where the cubic curvature tensor is
+\begin{equation}
+  \mathcal{E}_{\mu\nu} = P_{(\mu}{}^{\alpha\beta\gamma} R_{\nu)\alpha\beta\gamma}
+  - \frac{1}{2}g_{\mu\nu} I_1(W)
+  + 2\nabla^\alpha\nabla^\beta P_{(\mu|\alpha|\nu)\beta},
+  \label{eq:E_tensor}
+\end{equation}
+and the symmetry-projected derivative $P_{(W^3)}^{\alpha\beta\gamma\delta} = \partial I_1(W)/\partial R_{\alpha\beta\gamma\delta}$ takes the explicit form
+\begin{equation}
+  P_{(W^3)}^{\alpha\beta\gamma\delta}
+  = 3\,W^{\alpha\beta}{}_{\rho\sigma} W^{\rho\sigma\gamma\delta}
+  - \frac{1}{4} K_W \big(g^{\alpha\gamma}g^{\beta\delta} - g^{\alpha\delta}g^{\beta\gamma}\big)
+  + \text{(Ricci-trace subtraction)},
+  \label{eq:P_tensor}
+\end{equation}
+with Kretschmann--Weyl scalar $K_W \equiv W_{\mu\nu\rho\sigma}W^{\mu\nu\rho\sigma}$. On static spherical Reissner--Nordstr\"om ($ds^2 = -N^2 f\,dt^2 + f^{-1}dr^2 + r^2 d\Omega^2$, $f_0 = 1 - x + y$, $x = r_s/r$, $y = r_Q^2/r^2$), the orthonormal Weyl components are $W_{\hat 0\hat 1\hat 0\hat 1} = -C_W$, $W_{\hat 2\hat 3\hat 2\hat 3} = +C_W$, $W_{\hat 0\hat 2\hat 0\hat 2} = W_{\hat 0\hat 3\hat 0\hat 3} = +\frac{1}{2}C_W$, and $W_{\hat 1\hat 2\hat 1\hat 2} = W_{\hat 1\hat 3\hat 1\hat 3} = -\frac{1}{2}C_W$, where $C_W = (x-2y)/r^2$, giving $K_W = 12 C_W^2$ and $I_1(W) = +12 C_W^3$.
 
-\begin{thebibliography}{9}
-\bibitem{dRFZ2020} C.~de~Rham, J.~Francfort, and J.~Zhang, \emph{Phys.\ Rev.\ D} \textbf{102}, 024079 (2020), arXiv:2005.13923.
-\bibitem{dRTZ2022} C.~de~Rham, A.~J.~Tolley, and J.~Zhang, \emph{Phys.\ Rev.\ Lett.} \textbf{128}, 131102 (2022), arXiv:2112.05054.
-\bibitem{CEMZ2014} X.~O.~Camanho, J.~D.~Edelstein, J.~Maldacena, and A.~Zhiboedov, \emph{JHEP} \textbf{02}, 020 (2016), arXiv:1407.5597.
-\bibitem{Cano2019} P.~A.~Cano and A.~Ruip\'erez, \emph{JHEP} \textbf{05}, 189 (2019), arXiv:1901.01315.
-\bibitem{ABDT2020} M.~Accettulli Huber, A.~Brandhuber, S.~De Angelis, and G.~Travaglini, \emph{Phys.\ Rev.\ D} \textbf{102}, 046014 (2020), arXiv:2006.02375.
-\bibitem{CaronHuot2022} S.~Caron-Huot, Y.-Z.~Li, J.~Parra-Martinez, and D.~Simmons-Duffin, \emph{JHEP} \textbf{05}, 122 (2023), arXiv:2201.06602.
-\bibitem{AHLR2021} N.~Arkani-Hamed, Y.-t.~Huang, J.-Y.~Liu, and G.~N.~Remmen, \emph{JHEP} \textbf{03}, 083 (2022), arXiv:2109.13937.
-\end{thebibliography}
+\subsection{Conformal \texorpdfstring{$W^3 \equiv R^3$}{W3 = R3} Equivalence on Schwarzschild}
+\label{sec:w3_r3}
+
+On any Ricci-flat vacuum solution ($R_{\mu\nu} = 0$), the difference between the Riemann-cubed invariant $I_1(R) = R_{\mu\nu}{}^{\rho\sigma}R_{\rho\sigma}{}^{\alpha\beta}R_{\alpha\beta}{}^{\mu\nu}$ and the Weyl-cubed invariant $I_1(W)$ is linear in the Ricci scalar up to quadratic Ricci terms:
+\begin{equation}
+  I_1(R) - I_1(W) = +\frac{1}{2}\,R\,K_W + O(\mathrm{Ric}^2),
+  \qquad K_W\big|_{\mathrm{Schw}} = \frac{12 r_s^2}{r^6}.
+  \label{eq:I1_diff}
+\end{equation}
+Consequently, the $O(\beta_3\kappa^2)$ Schwarzschild solutions of the $R^3$ and $W^3$ theories are related by a pure local Weyl (conformal) rescaling of the metric:
+\begin{equation}
+  g_{\mu\nu}^{(R^3)} = \big(1 + \beta_3\kappa^2 K_W\big)\,g_{\mu\nu}^{(W^3)} + O(\beta_3^2).
+  \label{eq:conformal_rel}
+\end{equation}
+Because null cones and asymptotic scattering time delays are invariant under asymptotically trivial conformal rescalings ($K_W \sim r^{-6}$ as $r\to\infty$), all null-cone birefringence speeds and asymptotic Shapiro delays are \emph{identically equal} for $W^3$ and $R^3$ on Schwarzschild. Integrating the reduced spherical field equations yields exact $O(\beta_3\kappa^2)$ Schwarzschild metric perturbations (verified to $0$ symbolic residual and $5.37\times 10^{-14}$ / $6.92\times 10^{-14}$ in the 4D float64 Taylor jet):
+\begin{align}
+  \delta A_{W^3}(r) &= \frac{4 r_s^2(3r - 2r_s)}{r^7}\,\beta_3\kappa^2, &
+  \delta B_{W^3}(r) &= \frac{4 r_s^2(9r - 8r_s)}{r^7}\,\beta_3\kappa^2, &
+  \delta N_{W^3}(r) &= -\frac{12 r_s^2}{r^6}\,\beta_3\kappa^2,
+  \label{eq:schw_bg_W3} \\
+  \delta A_{R^3}(r) &= \frac{10 r_s^3}{r^7}\,\beta_3\kappa^2, &
+  \delta B_{R^3}(r) &= \frac{2 r_s^2(54r - 49r_s)}{r^7}\,\beta_3\kappa^2, &
+  \delta N_{R^3}(r) &= -\frac{54 r_s^2}{r^6}\,\beta_3\kappa^2,
+  \label{eq:schw_bg_R3}
+\end{align}
+where $\delta A_{R^3} = \delta B_{R^3} + 2f_0\delta N_{R^3}$ is satisfied identically because $\delta A_{R^3} - \delta B_{R^3} = -\frac{108 r_s^2}{r^6}f_0\beta_3\kappa^2$. Eq.~\eqref{eq:schw_bg_R3} matches de~Rham--Francfort--Zhang~\cite{dRFZ2020} identically, and at the Schwarzschild photon sphere $r_{\mathrm{ph}} = 3G\MBH$ both actions yield the identical lapse shift $\delta A_{W^3}(3G\MBH) = \delta A_{R^3}(3G\MBH) = \frac{80}{2187}\beta_3\kappa^2/(G\MBH)^4$, reproducing Cano--Ruip\'erez~\cite{Cano2019} for the photon-sphere orbital frequency shift:
+\begin{equation}
+  \Delta\omega_{\mathrm{ph}}\big|_{\chi=0} = +\frac{20}{2187\sqrt{3}}\,\frac{c_{R^3}}{(G\MBH)^5}.
+  \label{eq:cano_check}
+\end{equation}
+
+\subsection{Exact General Reissner--Nordstr\"om \texorpdfstring{$O(\beta_3\kappa^2)$}{O(beta3 kappa2)} Background and Horizon WGC Shift}
+\label{sec:rn_bg}
+
+On a general dyonic Reissner--Nordstr\"om background with mass $r_s = 2G\MBH$ and total charge radius $r_Q^2 = \frac{\kappa^2}{8\pi}(Q_e^2 + Q_m^2)$ (dyonic angle $Q_e = Q\cos\theta_d$, $Q_m = Q\sin\theta_d$), the electromagnetic stress-energy tensor is traceless ($T^\mu{}_\mu = 0$), so $R = 0$ at $O(\beta_3^0)$ while $R_{\mu\nu} \neq 0$. Exact symbolic integration of all four coupled Einstein--Maxwell+$W^3$ background equations ($0$ SymPy residual; $8.62\times 10^{-13}$ residual in the independent 4D covariant Taylor jet) yields the closed-form $O(\beta_3\kappa^2)$ solution:
+\begin{align}
+  \delta B(r) &= \frac{2\beta_3\kappa^2}{21 r^{10}}\Big(
+    378 r^4 r_s^2 - 2016 r^3 r_Q^2 r_s - 336 r^3 r_s^3 + 2520 r^2 r_Q^4
+    \nonumber\\
+  &\qquad\qquad\quad + 2124 r^2 r_Q^2 r_s^2 - 3969 r r_Q^4 r_s + 2128 r_Q^6\Big),
+  \label{eq:rn_dB}\\
+  \delta N(r) &= -\frac{6\beta_3\kappa^2}{7 r^8}\Big(14 r^2 r_s^2 - 80 r r_Q^2 r_s + 105 r_Q^4\Big),
+  \label{eq:rn_dN}\\
+  \delta A(r) &= \delta B(r) + 2 f_0(r)\,\delta N(r), \qquad
+  \delta F_{rt}(r) = \frac{q_e}{r^2}\,\delta N(r),
+  \label{eq:rn_dA}
+\end{align}
+where $q_e \equiv Q_e/\sqrt{4\pi} = (\sqrt{2}/\kappa)\,r_Q\cos\theta_d$ is the canonically normalized electric charge parameter matching $-\frac{1}{4}F_{\mu\nu}F^{\mu\nu}$ (so $r_Q^2 = \frac{1}{2}\kappa^2(q_e^2 + q_m^2)$). Notice that the orthonormal electric field $\hat{E} = F_{rt}/N$ receives identically zero $O(\beta_3)$ shift ($\delta\hat{E}\equiv 0$), and the background solution depends only on the electric--magnetic duality-invariant combination $r_Q^2$. Setting $r_Q\to 0$ recovers Eq.~\eqref{eq:schw_bg_W3} identically.
+
+Two radial evaluations of Eqs.~\eqref{eq:rn_dB}--\eqref{eq:rn_dA} on extremal RN ($r_s = 2\rext$, $r_Q = \rext$, $f_0 = (1-\rext/r)^2$) play a central role below:
+\begin{enumerate}
+  \item \textbf{Extremal Horizon ($r = \rext$, $f_0 = 0$):} Both metric shifts coincide and equal
+  \begin{equation}
+    \delta A(\rext) = \delta B(\rext) = -\frac{4}{21}\,\frac{\beta_3\kappa^2}{\rext^4},
+    \label{eq:extrn_horizon}
+  \end{equation}
+  which fixes the exact isotropic $W^3$ shift to the extremal charge-to-mass ratio~\cite{KMP2007,CLR2018,ReallSantos2019}:
+  \begin{equation}
+    \Delta\!\left(\frac{|Q|}{M}\right)_{W^3} \propto -\frac{1}{2}\delta A(\rext) = +\frac{2\beta_3\kappa^2}{21\rext^4}
+    \;\;\longleftrightarrow\;\; +\frac{5}{84}\,B_3,
+    \label{eq:wgc_b3_shift}
+  \end{equation}
+  where the normalization matches $\mathcal{W}^{(W^3)}(\theta_d)$ in Section~\ref{sec:wgc}.
+  \item \textbf{Extremal Photon Sphere ($\rph = 2\rext$, $f_0 = \frac{1}{4}$):} Evaluating Eqs.~\eqref{eq:rn_dB}--\eqref{eq:rn_dA} gives
+  \begin{equation}
+    \delta A(2\rext) = +\frac{293}{5376}\,\frac{\beta_3\kappa^2}{\rext^4}, \qquad
+    \delta B(2\rext) = +\frac{187}{2688}\,\frac{\beta_3\kappa^2}{\rext^4}, \qquad
+    \delta N(2\rext) = -\frac{27}{896}\,\frac{\beta_3\kappa^2}{\rext^4}.
+    \label{eq:extrn_rph_bg}
+  \end{equation}
+\end{enumerate}
+
+%==============================================================================
+\section{Linearized Dynamics, Total-Derivative Duality, and Shapiro Delays}
+\label{sec:dispersion}
+%==============================================================================
+
+\subsection{Two Independent Linearization Engines}
+\label{sec:two_methods}
+
+Extracting the $O(\beta_3)$ eikonal dispersion relation on curved backgrounds is notoriously prone to gauge artifacts if longitudinal or trace metric responses are truncated prematurely. To eliminate all such pitfalls, we constructed two completely independent derivation and verification pipelines (\texttt{verify/\allowbreak method1\_4d\_\allowbreak covariant\_eikonal.py}, \texttt{verify/\allowbreak method2\_rwz\_exact.py}, and \texttt{verify/\allowbreak verify\_all\_methods\_1e12.py}):
+
+\begin{itemize}
+  \item \textbf{Method 1 (Pure 4D Covariant 5th-Order Taylor Jet --- Zero Spherical Harmonics):} Working directly in 4D Schwarzschild/RN coordinates around an arbitrary spacetime point $(r_0, \theta_0=\pi/2)$, we propagate exact 5th-order bivariate Taylor jets in $(\delta r, \delta\theta)$ through the full nonlinear Riemann, Weyl, and covariant derivative operators of Eq.~\eqref{eq:eom_cov}. Because $I_1(W)$ introduces four-derivative terms into the linearized equations, the $O(\omega^3)$ longitudinal source excites an $O(\omega^1)$ longitudinal metric response $\delta h_{\mathrm{long}}$ whose first radial derivative contributes at the same $O(\omega^2)$ order as the leading eikonal shift; similarly, for $W^3$ even-parity modes one must include the $O(\omega^2)$ conformal trace shift $\delta h_{\mathrm{conf}} = +\beta_3\kappa^2\delta K_W[h_{\mathrm{GR}}]\gbar_0$. Solving the coupled 1-jet WKB hierarchy simultaneously for $\delta h_{\mathrm{long}}$ and the frequency shift $\delta c^2$ passes linearized 4D diffeomorphism invariance checks to $1.12\times 10^{-10}$ (odd) and $2.00\times 10^{-9}$ (even) on Schwarzschild ($2.10\times 10^{-9}$ odd, $5.03\times 10^{-9}$ even on general RN), adversarial pure-gauge shift invariance to $4.03\times 10^{-11}$--$8.61\times 10^{-9}$, and pure $U(1)$ gauge invariance to $0.0$.
+  \item \textbf{Method 2 (Exact High-$\ell$ Regge--Wheeler and Martel--Poisson/Zerilli Master Equations):} Independently decomposing metric and electromagnetic perturbations into odd-parity Regge--Wheeler~\cite{ReggeWheeler1957} and even-parity Martel--Poisson/Zerilli~\cite{Zerilli1970,MartelPoisson2005} tensor harmonics, we extract the exact high-$\ell$ eikonal potentials at $\ell\in\{200,400,800\}$ with Richardson extrapolation to $\ell\to\infty$.
+\end{itemize}
+
+Across all 24 angular test points ($r\in\{3,4,5,10\}G\MBH$, $\sin^2\psi\in\{0.25,0.50,0.75\}$ for both polarizations), Method~2 matches our exact closed-form rational formulas to relative error $1.28\times 10^{-12}$--$1.81\times 10^{-8}$, and Method~1 matches the radial and general-angle polynomials on both $W^3$ and $R^3$ (see Appendix~\ref{app:tables}).
+
+\subsection{General RN Sector Traces and All-Orders Total-Derivative Duality}
+\label{sec:theorem1}
+
+Let $\psi$ denote the local angle between the null wavevector $\mathbf{k}$ and the radial direction ($\sin^2\psi = f_0(r) b^2/r^2$, where $b = L/\omega$ is the impact parameter). Relative to the $O(\beta_3)$-corrected background null cone $\gbar_{\mu\nu}k^\mu k^\nu = 0$, the local phase-velocity shift is parameterized as $\omega^2 = (1 + \delta c^2)\,k_{\mathrm{loc}}^2$. Combining Method~1 and Method~2 yields our first main theorem, whose algebraic core is kernel-proved in Lean~4.36.0 (\texttt{theorem\_1a}--\texttt{theorem\_1d}):
+
+\begin{theorem}[General RN Hybrid Sector Traces and All-Orders Total-Derivative Duality]
+\label{thm:traces_duality}
+In units of $\beta_3\kappa^2 / r^4$ with $x \equiv r_s/r$, $y \equiv r_Q^2/r^2$, and $f_0 = 1 - x + y$, the basis- and electric--magnetic duality-invariant coupled odd ($\times$) and even ($+$) hybrid sector traces relative to the $O(\beta_3)$-corrected background null cone $\gbar$ are given exactly by
+\begin{align}
+  r^4 \Tr_\times(r,\psi) &= -96 f_0(3x - 10y) + 24\big(60x - 174y - 69x^2 + 277xy - 224y^2\big)\sin^2\psi,
+  \label{eq:Tr_odd}\\
+  r^4 \Tr_+(r,\psi) &= -96 f_0(3x - 10y) + 24\big(-30x + 78y + 36x^2 - 137xy + 112y^2\big)\sin^2\psi.
+  \label{eq:Tr_even}
+\end{align}
+These polynomials satisfy four exact structural properties:
+\begin{enumerate}
+  \item \textbf{Local Radial Speed Shift and Horizon Vanishing (Lean \texttt{1a}):} In the purely radial limit ($\sin^2\psi = 0$), both sectors share the identical polarization-independent shift
+  \begin{equation}
+    r^4\,\delta c_r^2(r) = -96\,f_0(r)\,(3x - 10y),
+    \label{eq:radial_shift}
+  \end{equation}
+  which vanishes identically at every horizon ($f_0 = 0$), matches de~Rham--Francfort--Zhang~\cite{dRFZ2020} ($\delta c_r^2 = -288\beta_3\kappa^2\frac{r_s}{r^5}f_0$) as $r_Q\to 0$, and on extremal RN ($x=2\rext/r$, $y=\rext^2/r^2$) changes sign in the exterior bulk at $r = \frac{5}{3}\rext$ (strictly positive for $\rext < r < \frac{5}{3}\rext$, strictly negative for $r > \frac{5}{3}\rext$).
+  \item \textbf{All-Orders General RN Total-Derivative Duality (Lean \texttt{1b}):} For every general Reissner--Nordstr\"om background $(r_s, r_Q)$ and every scattering impact parameter $b > \bph$, the isotropic average of Eqs.~\eqref{eq:Tr_odd}--\eqref{eq:Tr_even} integrated along the eikonal ray is an exact total radial derivative:
+  \begin{equation}
+    \frac{\frac{1}{2}\big(\Tr_\times + \Tr_+\big)}{f_0\sqrt{1 - f_0 b^2/r^2}}
+    \;\equiv\;
+    \frac{d}{dr}\!\left[\beta_3\kappa^2\left(\frac{72 r_s}{r^4} - \frac{192 r_Q^2}{r^5}\right)\sqrt{1 - \frac{f_0 b^2}{r^2}}\right].
+    \label{eq:total_deriv}
+  \end{equation}
+  Because the primitive vanishes both at the classical turning point $r_t$ (where $1 - f_0 b^2/r^2 = 0$) and at spatial infinity ($r^{-4}\to 0$), the asymptotic pure-birefringence Shapiro delays satisfy exact opposite-sign duality for all $b > \bph$:
+  \begin{equation}
+    \Delta T_+^{\mathrm{pure}}(b) \equiv -\Delta T_\times^{\mathrm{pure}}(b) \quad (\text{Schw}),
+    \qquad
+    \Delta T_{\mathrm{hyb},\times}^{\mathrm{pure}}(b) + \Delta T_{\mathrm{hyb},+}^{\mathrm{pure}}(b) \equiv 0 \quad (\text{General RN}).
+    \label{eq:exact_duality}
+  \end{equation}
+  \item \textbf{Schwarzschild Photon-Sphere Birefringence (Lean \texttt{1c}):} At $y=0$, Eqs.~\eqref{eq:Tr_odd}--\eqref{eq:Tr_even} reduce to the pure graviton shifts $\delta c_\times^2, \delta c_+^2$. At the Schwarzschild photon sphere ($\rph = 3G\MBH$, $x = \frac{2}{3}$, $\sin^2\psi = 1$), their isotropic average vanishes uniquely and they attain exact opposite-sign values:
+  \begin{equation}
+    \delta c_{\theta,\times}^2(3G\MBH) = -\delta c_{\theta,+}^2(3G\MBH) = +\frac{160}{81}\,\frac{\beta_3\kappa^2}{(G\MBH)^4}
+    = +\frac{2560}{81}\,\frac{\beta_3\kappa^2}{r_s^4}.
+    \label{eq:schw_rph}
+  \end{equation}
+  \item \textbf{Extremal RN Photon-Sphere Trace Opposition (Lean \texttt{1d}):} At the extremal RN photon sphere ($\rph = 2\rext$, $x = 1$, $y = \frac{1}{4}$, $\sin^2\psi = 1$), the coupled hybrid sector traces are strictly opposite-sign:
+  \begin{equation}
+    \Tr_\times(2\rext, \pi/2) = +\frac{27}{8}\,\frac{\beta_3\kappa^2}{\rext^4},
+    \qquad
+    \Tr_+(2\rext, \pi/2) = -\frac{27}{8}\,\frac{\beta_3\kappa^2}{\rext^4},
+    \label{eq:extrn_rph_traces}
+  \end{equation}
+  corresponding to coupled hybrid mode speed shifts $\delta c_{\mathrm{hyb},\times}^2 = +\frac{27}{16}$ and $\delta c_{\mathrm{hyb},+}^2 = -\frac{27}{16}$ in units of $\beta_3\kappa^2/\rext^4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof Sketch and Physical Interpretation]
+The polynomial identity underlying Eq.~\eqref{eq:total_deriv} follows by differentiating the right-hand side with respect to $r$ using $\frac{d}{dr}(f_0/r^2) = -(2 - 3x + 4y)/r^3$: letting $u = b^2/r^2$ so that $\sin^2\psi = f_0 u$, clearing $f_0\sqrt{1-f_0 u}$ produces
+\begin{equation}
+  2\Big[f_0(-288x + 960y)(1 - f_0 u) + (36x - 96y)(2 - 3x + 4y)f_0 u\Big]
+  \equiv r^4\Tr_\times + r^4\Tr_+,
+  \label{eq:poly_id}
+\end{equation}
+which holds identically in $\mathbb{Z}[x,y,u]$ (kernel-verified in \texttt{theorem\_1b}). Physically, Eq.~\eqref{eq:total_deriv} resolves the local-versus-asymptotic radial speed paradox completely: the nonzero bulk radial speed shift $\delta c_r^2(r)$ is a pure radial coordinate redefinition $\delta r = \beta_3\kappa^2(72 r_s/r^4 - 192 r_Q^2/r^5) f_0(r)$ of the isotropic part of the graviton effective metric. Such a diffeomorphism alters the local coordinate speed $c_r(r)$ at finite $r$ (matching~\cite{dRFZ2020}), vanishes at horizons ($f_0=0$) and at spatial infinity ($r^{-4}\to 0$), and drops out identically of every asymptotic $S$-matrix scattering observable. Numerical quadrature on extremal RN across $b\in[4.001, 50]\rext$ confirms Eq.~\eqref{eq:exact_duality} to machine precision ($4.27\times 10^{-16}$ relative residual).
+\end{proof}
+
+Figure~\ref{fig:radial_biref} displays both panels of this dichotomy: panel~(a) plots the exact bulk radial speed shift $\delta c_r^2(r)$ on extremal RN and Schwarzschild---highlighting both horizon zeros and the extremal RN sign flip at $r = \frac{5}{3}\rext$---while panel~(b) plots the tangential coupled hybrid traces $(\Tr_\times, \Tr_+)$, their isotropic average vanishing at $\rph = 2\rext$, and the exact total-derivative primitive vanishing at both scattering endpoints.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_radial_and_birefringence.pdf}
+  \caption{\textbf{Resolution of the local vs.\ asymptotic radial speed paradox (Theorem~\ref{thm:traces_duality}).} (a)~Exact local radial speed shift $\delta c_r^2(r)$ relative to $\gbar$ on extremal RN ($r_Q=\rext$) and Schwarzschild ($r_Q=0$) on the common mass axis $r/(G\MBH)$, showing exact vanishing at every horizon ($f_0=0$) and the extremal RN bulk sign flip at $r=\frac{5}{3}\rext$ (shaded region $\delta c_r^2>0$). (b)~Tangential ($\sin^2\psi=1$) coupled hybrid sector traces $(\Tr_\times,\Tr_+)$ and their isotropic average on extremal RN, crossing at exact opposite-sign values $\pm\frac{27}{8}$ at $\rph=2\rext$. Inset: exact total-derivative primitive $F(r;b)$ from Eq.~\eqref{eq:total_deriv} at $b=4.2\,\rext$, vanishing identically at both turning point $r_t$ and $r\to\infty$.}
+  \label{fig:radial_biref}
+\end{figure}
+
+\subsection{Exact Asymptotic Shapiro Time Delays on Schwarzschild and Extremal RN}
+\label{sec:shapiro_exact}
+
+In the eikonal approximation, the fixed-$b$ round-trip Shapiro time delay of a mode with speed shift $\delta c^2(r,b)$ relative to $\gbar$ is
+\begin{equation}
+  \Delta T_{\mathrm{eik}}(b) = 2\frac{\partial \delta_{\mathrm{eik}}}{\partial\omega}
+  = -\int_{r_t}^{\infty} \frac{\delta c^2(r,b)}{f_0(r)\sqrt{1 - f_0(r)b^2/r^2}}\,dr,
+  \label{eq:shapiro_def}
+\end{equation}
+where the factor of $2$ for the round trip ($r=\infty\to r_t\to\infty$) cancels the $\frac{1}{2}$ from expanding $\sqrt{1-\delta c^2}$. For the background null ray propagating on the $O(\beta_3)$-corrected metric $\gbar = g_0 + \delta\gbar$ compared against GR with the same ADM mass and charge, the effective shift in Eq.~\eqref{eq:shapiro_def} is $\delta c_{\mathrm{null}}^2(r,b) = \delta A/f_0 + (1-\sin^2\psi)\delta B/f_0$.
+
+As $b\to\bph^+$ (grazing orbits near the unstable photon sphere), expanding $1 - f_0 b^2/r^2 = \frac{1}{2}\bph^2 |g''(\rph)|(r-\rph)^2 - 2\Delta b/\bph$ with $g(r)\equiv f_0(r)/r^2$ gives the universal logarithmic divergence
+\begin{equation}
+  \Delta T_{\mathrm{eik}}(b) \;\underset{b\to\bph^+}{\sim}\; C_{\log}\,\ln\!\left(\frac{\bph}{b - \bph}\right),
+  \qquad
+  C_{\log} = -\frac{\delta c^2(\rph, \pi/2)}{2 f_0(\rph)\sqrt{\frac{1}{2}\bph^2 |g''(\rph)|}},
+  \label{eq:clog_master}
+\end{equation}
+which evaluates to $C_{\log} = -\frac{3\sqrt{3}}{2}(G\MBH)\,\delta c^2(3G\MBH)$ on Schwarzschild ($f_0(\rph)=\frac{1}{3}$, $\bph=3\sqrt{3}G\MBH$) and $C_{\log} = -2\sqrt{2}\,\rext\,\delta c^2(2\rext)$ on extremal RN ($f_0(\rph)=\frac{1}{4}$, $\bph=4\rext$). Note also that at the Schwarzschild photon sphere, the coordinate speed squared of the two graviton polarizations relative to asymptotic coordinates is $c_{\mathrm{coord},\times}^2 = \frac{1}{3} + \frac{1520}{2187}\frac{\beta_3\kappa^2}{(G\MBH)^4}$ and $c_{\mathrm{coord},+}^2 = \frac{1}{3} - \frac{1360}{2187}\frac{\beta_3\kappa^2}{(G\MBH)^4}$.
+
+Table~\ref{tab:shapiro_schw} collects the exact analytical 1PM ($O(b^{-4})$), 2PM ($O(b^{-5})$), fixed-angular-momentum $\Delta T_L(b)$, and grazing-orbit $C_{\log}$ coefficients on Schwarzschild, verified against strong-field numerical quadrature (using the desingularizing substitution $r = r_t + \sinh^2 z$) to relative error $\le 1.2\times 10^{-5}$. The corresponding extremal RN table appears in Appendix~\ref{app:tables}.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Schwarzschild Channel (units of $\beta_3\kappa^2$) & Fixed-$b$ $\Delta T_{\mathrm{eik}}(b)$ & Fixed-$L$ $\Delta T_L(b)$ & Grazing $C_{\log}$ [$(G\MBH)^{-3}$] & Quad.\ err \\
+\midrule
+Pure Biref.\ Odd ($\times$) vs.\ $\gbar$ & $-576\dfrac{r_s}{b^4} - \dfrac{1575\pi}{4}\dfrac{r_s^2}{b^5}$ & $-2880\dfrac{r_s}{b^4} - \dfrac{4725\pi}{2}\dfrac{r_s^2}{b^5}$ & $-\dfrac{80\sqrt{3}}{27}$ ($-5.13200$) & $3.85\times 10^{-6}$ \\[6pt]
+Pure Biref.\ Even ($+$) vs.\ $\gbar$ & $+576\dfrac{r_s}{b^4} + \dfrac{1575\pi}{4}\dfrac{r_s^2}{b^5}$ & $+2880\dfrac{r_s}{b^4} + \dfrac{4725\pi}{2}\dfrac{r_s^2}{b^5}$ & $+\dfrac{80\sqrt{3}}{27}$ ($+5.13200$) & $3.85\times 10^{-6}$ \\[6pt]
+Background Null Ray on $\gbar$ vs.\ GR & $0 - \dfrac{27\pi}{8}\dfrac{r_s^2}{b^5}$ & $0 - \dfrac{81\pi}{4}\dfrac{r_s^2}{b^5}$ & $-\dfrac{40\sqrt{3}}{243}$ ($-0.28511$) & $1.17\times 10^{-5}$ \\[6pt]
+Total Odd ($\times$) on $\gbar$ vs.\ GR & $-576\dfrac{r_s}{b^4} - \dfrac{3177\pi}{8}\dfrac{r_s^2}{b^5}$ & $-2880\dfrac{r_s}{b^4} - \dfrac{9531\pi}{4}\dfrac{r_s^2}{b^5}$ & $-\dfrac{760\sqrt{3}}{243}$ ($-5.41711$) & $3.03\times 10^{-6}$ \\[6pt]
+Total Even ($+$) on $\gbar$ vs.\ GR & $+576\dfrac{r_s}{b^4} + \dfrac{3123\pi}{8}\dfrac{r_s^2}{b^5}$ & $+2880\dfrac{r_s}{b^4} + \dfrac{9369\pi}{4}\dfrac{r_s^2}{b^5}$ & $+\dfrac{680\sqrt{3}}{243}$ ($+4.84689$) & $4.76\times 10^{-6}$ \\
+\bottomrule
+\end{tabular}}
+\caption{Exact Schwarzschild asymptotic Shapiro time delays ($W^3 \equiv R^3$, units of $\beta_3\kappa^2$) across fixed-$b$ eikonal, fixed-$L$, and grazing-orbit ($b\to 3\sqrt{3}G\MBH^+$) regimes, cross-checked against adaptive numerical quadrature. Corresponding 1PM and 2PM deflection angles are $\Delta\theta_{\times,+}^{\mathrm{pure}} = \mp(2304 r_s/b^5 + \frac{7875\pi}{4}r_s^2/b^6)\beta_3\kappa^2$ and $\Delta\theta_{\mathrm{null}} = -\frac{135\pi}{8}\frac{r_s^2}{b^6}\beta_3\kappa^2$.}
+\label{tab:shapiro_schw}
+\end{table}
+
+\begin{remark}[2PM Graviton Birefringence Comparison with Accettulli Huber et al.]
+\label{rem:abdt}
+Our exact Schwarzschild eikonal integral reproduces Accettulli Huber, Brandhuber, De~Angelis, and Travaglini~\cite{ABDT2020} identically at 1PM graviton birefringence ($\pm 576$), at 2PM isotropic background shift ($-\frac{27\pi}{8} = -9\cdot\frac{3\pi}{8}$), and for Drummond--Hathrell photon delays ($\frac{45\pi}{32}, \frac{135\pi}{64}$). For 2PM graviton birefringence, however, our exact integral yields $\pm 1050\cdot\frac{3\pi}{8} = \pm\frac{1575\pi}{4}$ versus $\pm 1365\cdot\frac{3\pi}{8}$ in~\cite{ABDT2020}, tracing a factor of $10$ versus $13$ in their 1-loop triangle amplitude relative to the Schwarzschild RWZ potentials of~\cite{dRFZ2020,dRTZ2022,Melville2024}, both of which are independently confirmed by our Method~1 and Method~2 engines to $<1.8\times 10^{-8}$.
+\end{remark}
+
+%==============================================================================
+\section{Extremal Dyonic RN Hybrid Causality Cone and Sharp WGC Window}
+\label{sec:cones}
+%==============================================================================
+
+\subsection{Coupled \texorpdfstring{$4\times 4$}{4x4} Gertsenshtein Block Diagonalization}
+\label{sec:block_diag}
+
+On an extremal dyonic Reissner--Nordstr\"om black hole ($Q_e = Q\cos\theta_d$, $Q_m = Q\sin\theta_d$), gravitational perturbations $(h_+, h_\times)$ and electromagnetic perturbations $(A_+, A_\times)$ mix maximally at leading minimal-GR order via the Gertsenshtein effect~\cite{Gertsenshtein1962}. At the extremal photon sphere ($\rph = 2\rext$, $\sin^2\psi = 1$), the dimensionless phase-velocity shift matrix $\delta c^2$ is conveniently rescaled by $\kappa^2\rext^2$ (carrying uniform mass dimension $M^{-4}$, matching Eq.~\eqref{eq:norm_couplings}), yielding the coupled $4\times 4$ dispersion matrix
+\begin{equation}
+  \mathbf{H}_{4\times 4}(\theta_d) = \begin{pmatrix}
+    \mathbf{\Delta}_{gg} & \Omega_G\,\mathbf{R}(\theta_d) \\
+    \Omega_G\,\mathbf{R}(\theta_d)^{\mathsf{T}} & \mathbf{\Delta}_{\mathrm{phot}}(\theta_d)
+  \end{pmatrix},
+  \qquad
+  \mathbf{R}(\theta_d) = \begin{pmatrix} \cos\theta_d & -\sin\theta_d \\ \sin\theta_d & \cos\theta_d \end{pmatrix},
+  \label{eq:H4x4}
+\end{equation}
+where $\Omega_G = \kappa^2\rext / (2 k_{\mathrm{loc}})$ (dimension $M^{-4}$, corresponding to the dimensionless mixing shift $(2 k_{\mathrm{loc}}\rext)^{-1}$ before rescaling by $\kappa^2\rext^2$) represents the minimal-GR photon--graviton mixing rate. In the physical EFT regime---where higher-derivative corrections are parametrically small compared to the GR background curvature, $\Omega_G \gg \|\mathbf{\Delta}\|$---degenerate first-order perturbation theory about the unperturbed $\pm\Omega_G$ hybrid doublets projects Eq.~\eqref{eq:H4x4} onto the dimensionless $2\times 2$ effective hybrid speed-shift matrix $\mathbf{M}_{\mathrm{hyb}}(\theta_d)$ via
+\begin{equation}
+  \kappa^2\rext^2\,\mathbf{M}_{\mathrm{hyb}}(\theta_d)
+  = \frac{1}{2}\Big(\mathbf{\Delta}_{gg} + \mathbf{R}(\theta_d)\,\mathbf{\Delta}_{\mathrm{phot}}(\theta_d)\,\mathbf{R}(\theta_d)^{\mathsf{T}}\Big) + O(\Omega_G^{-1}).
+  \label{eq:Mhyb_proj}
+\end{equation}
+Notably, because $\mathbf{R}(\theta_d)$ rotates the electric- and magnetic-aligned photon projectors $\mathbf{P}_1(\theta_d), \mathbf{P}_2(\theta_d)$ into $\operatorname{diag}(1,0)$ and $\operatorname{diag}(0,1)$ while rotating $\operatorname{diag}(+1,-1)$ into $\bigl(\begin{smallmatrix}\cos 2\theta_d & \sin 2\theta_d \\ \sin 2\theta_d & -\cos 2\theta_d\end{smallmatrix}\bigr)$, the $W^3$ contribution to Eq.~\eqref{eq:Mhyb_proj} depends \emph{exclusively} on the gauge- and duality-invariant coupled sector traces $\Tr_+ = -\frac{27}{8}$ and $\Tr_\times = +\frac{27}{8}$ from Theorem~\ref{thm:traces_duality}. Combining these with the known dimension-8 $(\alpha_1, \alpha_2, \alpha_3)$ photon shifts~\cite{AHLR2021,dRTZ2022} yields the exact $2\times 2$ grazing-orbit hybrid dispersion matrix (with $2\kappa^2\rext^2\,\mathbf{M}_{\mathrm{hyb}}$ carrying uniform dimension $M^{-4}$):
+\begin{equation}
+  2\kappa^2\rext^2\,\mathbf{M}_{\mathrm{hyb}}(\theta_d) =
+  \begin{pmatrix}
+    -4 a_1 - \frac{27}{8} B_3 + \frac{3}{2} A_3\cos(2\theta_d) & \frac{3}{2} A_3\sin(2\theta_d) \\[4pt]
+    \frac{3}{2} A_3\sin(2\theta_d) & -4 a_2 + \frac{27}{8} B_3 - \frac{3}{2} A_3\cos(2\theta_d)
+  \end{pmatrix}.
+  \label{eq:Mhyb_exact}
+\end{equation}
+Direct numerical diagonalization of the full $4\times 4$ matrix~\eqref{eq:H4x4} across 64 dyonic angles $\theta_d\in[0,2\pi)$ at $\Omega_G = 10^5$ reproduces the eigenvalues of Eq.~\eqref{eq:Mhyb_exact} to $2.28\times 10^{-4}$ ($\le 3\times 10^{-5}$ for generic couplings; \texttt{verify/step3\_coupled\_4x4\_and\_cones.py}).
+
+\subsection{Representation-Dependence and Local-vs.-Grazing Disclosure}
+\label{sec:rep_disclosure}
+
+Before stating the cone theorems, we record two subtle structural findings uncovered during our adversarial audit (\texttt{audit/CRITIC\_G1\_SIGNOFF.md}):
+\begin{enumerate}
+  \item \textbf{EOM Representation Ambiguity of Individual $(\gamma_g, \gamma_p)$ Entries:} At fixed $\theta_d = 0$ and $\sin^2\psi = 1$, our full 4D covariant linearization (retaining background backreaction $\delta\gbar$ and $\nabla^2\bar W$) produces an even-sector representation split $(\gamma_{g,+}, \gamma_{p,+}) = (-\frac{45}{16}, -\frac{9}{16})$, whose sum is the exact physical trace $\Tr_+ = -\frac{45}{16} - \frac{9}{16} = -\frac{27}{8}$ (accompanied by $O(1)$ non-Hermitian off-diagonal blocks $D_{01}D_{10}\propto s^2(1-s^2)$ that yield complex intermediate eigenvalues for $0 < \sin^2\psi \lesssim 0.72$, whereas $\Tr_+$ remains real and exact at all angles). By contrast, a constant-background Hermitian quadratic truncation (neglecting curvature-gradient and background-backreaction contributions) yields rank-2 entries $(-\frac{15}{16}, -\frac{3}{16})$, summing only to $-\frac{9}{8}\neq -\frac{27}{8}$. Under general $(k^2)^2 h^2$ equations-of-motion field redefinitions of the full coupled system, any exact representation of the dynamics---for example $(-\frac{45}{16}, -\frac{9}{16})$ versus $(-\frac{27}{8}, 0)$---redistributes individual decoupled entries $(\gamma_g, \gamma_p)$ between the graviton and photon slots while leaving the coupled sector traces $(\Tr_\times, \Tr_+)$ appearing in Eq.~\eqref{eq:Mhyb_exact} strictly invariant.
+  \item \textbf{Collapse of Pointwise Local Subluminality:} Requiring $\delta c^2(r,\psi)\le 0$ pointwise at all $(r,\psi)$ forces $B_3 = 0$ even in the presence of $(a_1, a_2) > 0$. Indeed, at $r = 2\rext$ as $\sin^2\psi\to 0^+$, the $F^4$ and $WFF$ shifts vanish while the radial $W^3$ shift survives, giving $2\mathbf{M}_{\mathrm{hyb}}\to -\frac{3}{4}B_3\mathbf{I}_2 \succ 0$ for all $B_3 < 0$; moreover, across $r > \rext$, the unshielded radial shift~\eqref{eq:radial_shift} changes sign at $r = \frac{5}{3}\rext$, producing superluminal radial phase velocities for either sign of $B_3\neq 0$. By contrast, the grazing-orbit ($b\to\bph^+$, $C_{\log}\ge 0$) causality condition $\mathbf{M}_{\mathrm{hyb}}(\theta_d)\preceq 0$ probes the radial-diffeomorphism-invariant asymptotic Shapiro time delay and yields a nontrivial four-dimensional cone $\Cph$.
+\end{enumerate}
+
+\subsection{Theorem 2: Grazing-Orbit Hybrid Causality Cone}
+\label{sec:thm2}
+
+\begin{theorem}[Grazing-Orbit Hybrid Causality Cone Equivalence; Lean \texttt{2a}--\texttt{2d}]
+\label{thm:hybrid_cone}
+For the $2\times 2$ extremal dyonic RN photon-sphere hybrid matrix~\eqref{eq:Mhyb_exact}:
+\begin{enumerate}
+  \item \textbf{Four-Mode Trace Invariance (Lean \texttt{2b}):} The trace $\Tr(2\kappa^2\rext^2\,\mathbf{M}_{\mathrm{hyb}}) = -4(a_1 + a_2)$ is strictly independent of $(A_3, B_3, \theta_d)$.
+  \item \textbf{Exact Bidirectional Cone Equivalence (Lean \texttt{2c}):} Negative semidefiniteness $\mathbf{M}_{\mathrm{hyb}}(\theta_d) \preceq 0$ holds for all dyonic angles $\theta_d\in[0,2\pi)$ \textbf{if and only if} $(a_1, a_2, A_3, B_3)$ belongs to the grazing-orbit hybrid causality cone
+  \begin{equation}
+    \Cph:\qquad \frac{3}{2}|A_3| \le 4 a_1 + \frac{27}{8} B_3
+    \quad \wedge \quad
+    \frac{3}{2}|A_3| \le 4 a_2 - \frac{27}{8} B_3.
+    \label{eq:Cph_hyb}
+  \end{equation}
+  \item \textbf{Unshielded Collapse and Pure Dim-8 Limit (Lean \texttt{2a}, \texttt{2d}):} When $a_1 = a_2 = 0$ (unshielded $F^4$-free theory, or decoupled opposite-sign graviton shifts), $\Cph$ collapses identically to $A_3 = B_3 = 0$. Setting $B_3 = 0$, Eq.~\eqref{eq:Cph_hyb} reduces bidirectionally to the pure dimension-8 photon-sphere cone~\cite{AHLR2021,dRTZ2022}:
+  \begin{equation}
+    C_{\mathrm{ph}}^{(0)}:\qquad |A_3| \le \frac{8}{3}\min(a_1, a_2).
+    \label{eq:Cph_0}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $c_2 \equiv \cos(2\theta_d)\in[-1,1]$, $s_2 \equiv \sin(2\theta_d)$ ($c_2^2 + s_2^2 = 1$), $u_1 \equiv 4a_1 + \frac{27}{8}B_3$, and $u_2 \equiv 4a_2 - \frac{27}{8}B_3$. Then the matrix $2\kappa^2\rext^2\mathbf{M}_{\mathrm{hyb}}$ has diagonal entries $M_{11} = -u_1 + \frac{3}{2}A_3 c_2$, $M_{22} = -u_2 - \frac{3}{2}A_3 c_2$, and off-diagonal entry $M_{12} = \frac{3}{2}A_3 s_2$. Immediately $M_{11} + M_{22} = -(u_1+u_2) = -4(a_1+a_2)$. Computing the determinant using $c_2^2 + s_2^2 = 1$ cancels all quadratic terms in $c_2$:
+\begin{align}
+  \det\!\big(2\kappa^2\rext^2\mathbf{M}_{\mathrm{hyb}}(\theta_d)\big)
+  &= \left(u_1 - \frac{3}{2}A_3 c_2\right)\left(u_2 + \frac{3}{2}A_3 c_2\right) - \frac{9}{4}A_3^2 s_2^2 \nonumber\\
+  &= u_1 u_2 - \frac{9}{4}A_3^2 + \frac{3}{2}A_3(u_1 - u_2)\,c_2.
+  \label{eq:det_linear}
+\end{align}
+Because $\det(2\kappa^2\rext^2\mathbf{M}_{\mathrm{hyb}})$ is \emph{strictly linear} in $c_2\in[-1,1]$, its minimum over $\theta_d$ is attained at the endpoints $c_2 = \pm 1$, where
+\begin{align}
+  \det\big|_{c_2=+1} &= \left(u_1 - \frac{3}{2}A_3\right)\left(u_2 + \frac{3}{2}A_3\right), &
+  \det\big|_{c_2=-1} &= \left(u_1 + \frac{3}{2}A_3\right)\left(u_2 - \frac{3}{2}A_3\right).
+\end{align}
+Simultaneous non-positivity of $M_{11}, M_{22}$ and non-negativity of $\det$ at $c_2 = \pm 1$ holds if and only if $u_1 \ge \frac{3}{2}|A_3|$ and $u_2 \ge \frac{3}{2}|A_3|$, which is precisely Eq.~\eqref{eq:Cph_hyb}. In Lean~4.36.0 (\texttt{theorem\_2c}), this bidirectional equivalence is proved algebraically over all integer Pythagorean triples $p^2 + s^2 = q^2$ ($q>0$) with $\cos(2\theta_d)=p/q$, $\sin(2\theta_d)=s/q$.
+\end{proof}
+
+Notice a striking physical feature of Eq.~\eqref{eq:Cph_hyb}: because $B_3$ shifts $4a_1$ and $4a_2$ in \emph{opposite} directions, $\Cph$ is non-empty if and only if
+\begin{equation}
+  -\frac{32}{27}\,a_1 \;\le\; B_3 \;\le\; +\frac{32}{27}\,a_2.
+  \label{eq:Cph_nonempty}
+\end{equation}
+Thus $F^4$ positivity ($a_1, a_2 > 0$) can shield a nonzero cubic Weyl coupling $B_3\neq 0$ from violating grazing-orbit causality at the extremal RN photon sphere, even though $W^3$ alone forces exact opposite-sign birefringence.
+
+\subsection{Theorem 3: Two-Sided WGC Obstruction and Sharp IFF Restoration Window}
+\label{sec:wgc}
+
+Combining the dimension-8 extremal dyonic RN charge-to-mass shift~\cite{CLR2019,AHLR2021} with our exact $O(\beta_3)$ horizon shift~\eqref{eq:wgc_b3_shift}, the extremal dyonic Weak Gravity Conjecture requires non-negativity of
+\begin{equation}
+  \mathcal{W}^{(W^3)}(\theta_d)
+  \;\equiv\;
+  a_1\cos^2(2\theta_d) + a_2\sin^2(2\theta_d) - \frac{1}{4}A_3\cos(2\theta_d) + \frac{5}{84}B_3
+  \;\ge\; 0 \qquad \forall\,\theta_d\in[0,2\pi).
+  \label{eq:W_wgc}
+\end{equation}
+Denote by $\CWGC$ the cone of couplings $(a_1,a_2,A_3,B_3)$ satisfying Eq.~\eqref{eq:W_wgc}. At $B_3 = 0$, Eq.~\eqref{eq:Cph_0} implies $\mathcal{W}^{(0)}(\theta_d)\ge 0$ automatically for all $a_1,a_2\ge 0$~\cite{AHLR2021}. When $B_3\neq 0$, this implication breaks down on \emph{both} sides, and we obtain an exact two-sided restoration threshold:
+
+\begin{theorem}[Two-Sided Obstruction and Exact Sharp IFF WGC Window; Lean \texttt{3a}--\texttt{3g}]
+\label{thm:wgc_window}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Two-Sided Obstruction (Lean \texttt{3a}, \texttt{3b}):} Even after imposing flat-space positivity $a_1, a_2 \ge 0$, grazing-orbit causality fails to imply the extremal dyonic WGC ($\Cph\not\subseteq\CWGC$) for \textbf{both} signs of $B_3\neq 0$, as certified by explicit rational witnesses on the boundary of $\Cph$:
+  \begin{align}
+    W_1:\; (a_1, a_2, A_3, B_3) &= \left(0,\;\frac{27}{16},\;\frac{9}{4},\;+1\right)\in\Cph
+    \;\implies\; \mathcal{W}^{(W^3)}(0) = -\frac{169}{336} \approx -0.5030 < 0,
+    \label{eq:wit1}\\
+    W_2:\; (a_1, a_2, A_3, B_3) &= \left(\frac{27}{32},\;0,\;0,\;-1\right)\in\Cph
+    \;\implies\; \mathcal{W}^{(W^3)}\!\left(\frac{\pi}{4}\right) = -\frac{5}{84} \approx -0.0595 < 0.
+    \label{eq:wit2}
+  \end{align}
+  (Without flat-space positivity $a_1\ge 0$, even $A_3 = 0$ admits a witness $W_3 = (-\frac{27}{32}, \frac{27}{32}, 0, +1)\in\Cph$ with $\mathcal{W}^{(W^3)}(0) = -\frac{527}{672} < 0$.)
+  \item \textbf{Exact Sharp Master Inclusion Window --- Full Two-Sided IFF (Lean \texttt{3c}--\texttt{3g}):} Fix any $a_1, a_2 \ge 0$ and $B_3\in\mathbb{R}$. Then every EFT point $(a_1, a_2, A_3, B_3)\in\Cph$ satisfies the extremal dyonic RN WGC ($\mathcal{W}^{(W^3)}(\theta_d)\ge 0$ for all $\theta_d$) \textbf{if and only if} $B_3$ lies inside the exact two-sided window
+  \begin{equation}
+    -\!\left(\frac{1792}{429} + \frac{32\sqrt{27223}}{1287}\right) a_2 \;\le\; B_3 \;\le\; +\frac{112}{169}\,a_1
+    \qquad\big({-}8.27957\,a_2 \le B_3 \le +0.66272\,a_1\big).
+    \label{eq:wgc_window}
+  \end{equation}
+  In exact cleared integer polynomial form (verified in Lean~4.36.0), Eq.~\eqref{eq:wgc_window} is equivalent to $169 B_3 \le 112 a_1$ for $B_3\ge 0$, and to
+  \begin{equation}
+    81(-B_3) \le 32 a_2 \quad \vee \quad 7168 a_2^2 + 11583 B_3^2 \le 96768 a_2(-B_3)
+    \label{eq:neg_poly}
+  \end{equation}
+  for $B_3 \le 0$. In particular, the simple rational sufficient window $-8 a_2 \le B_3 \le \frac{112}{169}a_1$ (\texttt{theorem\_3e}) holds uniformly across both signs.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $z \equiv \cos(2\theta_d)\in[-1,1]$, so Eq.~\eqref{eq:W_wgc} is the quadratic polynomial
+\begin{equation}
+  W(z) = (a_1 - a_2) z^2 - \frac{1}{4}A_3 z + a_2 + \frac{5}{84}B_3.
+  \label{eq:Wz}
+\end{equation}
+Inside $\Cph$, the coupling $|A_3|$ is bounded above by $A_{\max} = \min(\frac{8}{3}a_1 + \frac{9}{4}B_3,\, \frac{8}{3}a_2 - \frac{9}{4}B_3)$. Without loss of generality take $A_3 \ge 0$, so the minimum of $W(z)$ on $[-1,1]$ lies in $[0,1]$ and is attained either at $z = 1$, $z = 0$, or an interior stationary point $z^* = \frac{A_3}{8(a_1 - a_2)} \in (0,1)$ (possible only when $a_1 > a_2$).
+
+\emph{Case 1 ($B_3 \ge 0$):} Evaluating at the endpoint $z = 1$ with $A_3 \le \frac{8}{3}a_1 + \frac{9}{4}B_3$ gives
+\begin{equation}
+  W(1) = a_1 - \frac{1}{4}A_3 + \frac{5}{84}B_3
+  \;\ge\; a_1 - \frac{1}{4}\!\left(\frac{8}{3}a_1 + \frac{9}{4}B_3\right) + \frac{5}{84}B_3
+  = \frac{1}{3}a_1 - \frac{169}{336}B_3,
+\end{equation}
+which is non-negative precisely when $B_3 \le \frac{112}{169}a_1$. Moreover, if $169 B_3 \le 112 a_1$, then at $z=0$ we have $W(0) = a_2 + \frac{5}{84}B_3 \ge 0$, and at any interior minimum $z^*\in(0,1)$ (requiring $a_1 > a_2$) the bound $A_3 \le \frac{8}{3}a_2 - \frac{9}{4}B_3 \le \frac{8}{3}a_2$ gives $W(z^*) = a_2 - \frac{A_3^2}{64(a_1-a_2)} + \frac{5}{84}B_3 \ge 0$ (verified via explicit sum-of-squares factorization in Lean \texttt{theorem\_3c}). Conversely, whenever $112 a_1 < 169 B_3$, setting $a_2 = a_1 + \frac{27}{16}B_3 > 0$ and $A_3 = \frac{8}{3}a_1 + \frac{9}{4}B_3$ places $(a_1,a_2,A_3,B_3)$ on the boundary of $\Cph$ while yielding $W(1) = \frac{1}{3}a_1 - \frac{169}{336}B_3 < 0$ (Lean \texttt{theorem\_3f}).
+
+\emph{Case 2 ($B_3 = -b < 0$, $b > 0$):} Here $W(1) \ge \frac{1}{3}a_1 + \frac{169}{336}b > 0$ always, while $W(0) = a_2 - \frac{5}{84}b$ requires $b \le \frac{84}{5}a_2$. However, a strictly tighter constraint arises from the \emph{interior} dyonic minimum $z^* \in (0,1)$ when $a_1 > a_2$. Maximize $A_3^2 / [64(a_1 - a_2)]$ subject to $A_3 \le \min(\frac{8}{3}a_1 - \frac{9}{4}b,\, \frac{8}{3}a_2 + \frac{9}{4}b)$. For $a_1 > a_2 + \frac{27}{16}b$, the numerator is capped at $\frac{8}{3}a_2 + \frac{9}{4}b$ so the ratio decreases as $a_1$ grows; the worst case occurs precisely at the ridge intersection $a_1 - a_2 = \frac{27}{16}b$ where both facets of $\Cph$ meet simultaneously and $A_3 = \frac{8}{3}a_2 + \frac{9}{4}b$. Setting $r \equiv a_2/b$, the interior stationary point is
+\begin{equation}
+  z^* = \frac{\frac{8}{3}a_2 + \frac{9}{4}b}{8\cdot\frac{27}{16}b} = \frac{16}{81}\,r + \frac{1}{6},
+  \label{eq:zstar_neg}
+\end{equation}
+which lies strictly inside $(0,1)$ whenever $r < \frac{135}{32}$ (in particular whenever $81 b > 32 a_2$, giving $z^* < \frac{2}{3}$). Substituting Eq.~\eqref{eq:zstar_neg} into $W(z^*)$ gives
+\begin{equation}
+  \frac{W(z^*)}{b} = r - \frac{(\frac{8}{3}r + \frac{9}{4})^2}{108} - \frac{5}{84}
+  = -\frac{7168\,r^2 - 96768\,r + 11583}{108864}.
+  \label{eq:neg_quad}
+\end{equation}
+The unique positive root in $(0, \frac{135}{32})$ is $r_{\mathrm{crit}} = \frac{27}{4} - \frac{9\sqrt{27223}}{224} \approx 0.1207792$, whose reciprocal gives the exact lower bound
+\begin{equation}
+  \frac{1}{r_{\mathrm{crit}}} = \frac{1792}{429} + \frac{32\sqrt{27223}}{1287} \approx 8.27956959.
+\end{equation}
+Whenever $r \ge r_{\mathrm{crit}}$ (equivalently Eq.~\eqref{eq:neg_poly}), an exact sum-of-squares proof guarantees $W(z) \ge 0$ across all $z\in[-1,1]$ (Lean \texttt{theorem\_3d}); whenever $0\le r < r_{\mathrm{crit}}$, scaling $(a_1,a_2,A_3,B_3) = (a_2 + \frac{27}{16}b, a_2, \frac{8}{3}a_2 + \frac{9}{4}b, -b)$ by $48$ yields an explicit integer witness in $\Cph$ with $W(z^*) < 0$ at $(p_{\mathrm{opt}}, q_{\mathrm{opt}}) = (378 b + 448 a_2, 2268 b)$ (Lean \texttt{theorem\_3g}). Independent Monte Carlo sampling of $200{,}000$ random couplings ($49{,}323$ inside the restored sub-cone) found $0$ WGC violations ($\min\mathcal{W} = +3.52\times 10^{-3}$).
+\end{proof}
+
+Figure~\ref{fig:cones_wgc} illustrates the geometry of Theorems~\ref{thm:hybrid_cone} and~\ref{thm:wgc_window}. Panel~(a) projects the cone onto the coupling-asymmetry plane $(t = a_1/(a_1+a_2),\, B_3/(a_1+a_2))$, showing how the two sharp IFF lines slice off the two red obstruction wedges containing witnesses $W_1$ and $W_2$ from the causal grazing-orbit strip~\eqref{eq:Cph_nonempty}. Panel~(b) reveals the physical origin of the rational-versus-irrational asymmetry: at the $B_3 > 0$ threshold, $\mathcal{W}(\theta_d)$ kisses zero at the purely electric endpoint $\theta_d = 0$, whereas at the $B_3 < 0$ threshold it kisses zero tangentially at the interior dyonic angle $\theta_d^* \approx 0.220\pi$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_hybrid_cone_vs_wgc.pdf}
+  \caption{\textbf{Grazing-orbit hybrid causality cone vs.\ extremal dyonic WGC (Theorems~\ref{thm:hybrid_cone} and~\ref{thm:wgc_window}).} (a)~Projective slice $(t = a_1/(a_1+a_2),\, B_3/(a_1+a_2))$ for $a_1,a_2\ge 0$: black outline shows the non-empty $\Cph$ strip~\eqref{eq:Cph_nonempty}; blue lines mark the sharp two-sided IFF boundaries $B_3 = +\frac{112}{169}a_1$ and $B_3 = -8.27957\,a_2$ separating the teal WGC-restored polygon from the two orange obstruction wedges containing certified witnesses $W_1$ and $W_2$. (b)~Dyonic angle profile $\mathcal{W}^{(W^3)}(\theta_d)$ showing violation by $W_1$ ($\theta_d=0$) and $W_2$ ($\theta_d=\pi/4$), endpoint tangency at $\theta_d=0$ for $B_3=+\frac{112}{169}a_1$, and interior dyonic tangency at $\theta_d^*\approx 0.220\pi$ for $B_3=-8.27957\,a_2$.}
+  \label{fig:cones_wgc}
+\end{figure}
+
+%==============================================================================
+\section{Macroscopic Shapiro Resolvability vs.\ \texorpdfstring{$L=10$}{L=10} CEMZ Positivity and UV Controls}
+\label{sec:cemz}
+%==============================================================================
+
+\subsection{Parabolic-Barrier Localization and Exact Lambert-\texorpdfstring{$W$}{W} Crossovers}
+\label{sec:lambert}
+
+To test whether a superluminal grazing-orbit Shapiro time advance $\Delta T^{\mathrm{pure}} < 0$ (relative to $\gbar$) is physically observable within the regime of validity of the EFT, one must localize a wavepacket near the photon sphere with impact-parameter uncertainty $\Delta b = b - \bph$ without exceeding the UV cutoff $\MUV$ or washing out the signal by barrier tunneling~\cite{dRT2020,dRTZ2022,CdRPT2022}. Expanding the radial wave equation near the unstable photon-sphere maximum gives a parabolic potential barrier whose Kemble WKB transmission factor~\cite{Kemble1935} $T_{\mathrm{WKB}} = (1 + e^{2\pi\epsilon_B})^{-1}$ is controlled by
+\begin{equation}
+  \epsilon_B = \sqrt{2}\,\omega\,\Delta b \quad (\text{Schwarzschild}),
+  \qquad
+  \epsilon_B = 2\,\omega\,\Delta b \quad (\text{Extremal RN}).
+  \label{eq:kemble}
+\end{equation}
+Avoiding $O(1)$ barrier absorption therefore enforces the diffraction localization floor $\Delta b \gtrsim 1/\omega$. A pure-birefringence Shapiro advance becomes resolvable ($\Delta\Phi \equiv \omega|\Delta T^{\mathrm{pure}}| \ge 1$) when the dimensionless hierarchy $x \equiv \rph\MUV$ satisfies
+\begin{equation}
+  \Delta\Phi(x) = \frac{C_{\mathrm{eff}}}{x^p}\,\ln(k_b\, x) \;\ge\; 1,
+  \label{eq:resolv_eq}
+\end{equation}
+where $p = 3$ for cubic Weyl $W^3$ ($\Delta T \propto \tilde\beta_3 / (\rph^3 \MUV^4)$) and $p = 1$ for uncompensated $\alpha_3 WFF$ ($\Delta T \propto \alpha_3 / \rph$). The exact analytical prefactors in $\rph$ units (verified against numerical quadrature in \texttt{verify/\allowbreak step4\_shapiro\_\allowbreak cemz\_controls.py} to $< 6\times 10^{-4}$) are:
+\begin{align}
+  C_{\mathrm{Schw}}^{(W^3)} &= 80\sqrt{3} \approx 138.564, &
+  C_{\mathrm{ExtRN,odd}}^{(W^3)} &= 54\sqrt{2} \approx 76.368, &
+  C_{\mathrm{ExtRN,hyb}}^{(W^3)} &= 27\sqrt{2} \approx 38.184, \\
+  C_{\mathrm{Schw}}^{(\alpha_3)} &= 4\sqrt{3} \approx 6.928, &
+  C_{\mathrm{ExtRN}}^{(\alpha_3)} &= 6\sqrt{2} \approx 8.485.
+\end{align}
+Whenever the peak value $C_{\mathrm{eff}} k_b^p / (p e) \ge 1$, Eq.~\eqref{eq:resolv_eq} admits an exact closed-form largest crossover root via the $-1$ branch of the Lambert-$W$ function:
+\begin{equation}
+  x_{\mathrm{crit}} = (\rph\MUV)_{\mathrm{crit}}
+  = \frac{1}{k_b}\,\exp\!\left[-\frac{1}{p}\,W_{-1}\!\left(-\frac{p}{C_{\mathrm{eff}} k_b^p}\right)\right].
+  \label{eq:lambert_xcrit}
+\end{equation}
+
+Three frequency-cutoff prescriptions have been considered in the curved-causality literature:
+\begin{itemize}
+  \item \textbf{Criterion A (Asymptotic cutoff $\omega \le \MUV$):} Sets $k_b = \bph/\rph$ ($\sqrt{3}$ on Schw, $2$ on ExtRN) and $C_{\mathrm{eff}} = C_{\mathrm{geom}}\cdot|\text{coupling}|$.
+  \item \textbf{Criterion B (Physical local cutoff $\omega_{\mathrm{loc}} = \omega/\sqrt{f_0(\rph)} \le \MUV$):} Because the local frequency measured by static observers at the photon sphere is blueshifted by $1/\sqrt{f_0(\rph)}$ ($\sqrt{3}$ on Schw, $2$ on ExtRN), EFT validity at the photon sphere restricts $\omega \le \sqrt{f_0(\rph)}\,\MUV$, giving $k_b = 1$ and $C_{\mathrm{eff}} = \sqrt{f_0(\rph)}\,C_{\mathrm{geom}}\cdot|\text{coupling}|$.
+  \item \textbf{Criterion C (Boosted derivative cutoff $\omega_{\mathrm{loc}}/\rph \le \epsilon_{\mathrm{EFT}}\MUV^2$~\cite{dRTZ2022}):} Allows $\omega_{\mathrm{loc}}$ to exceed $\MUV$ up to $\epsilon_{\mathrm{EFT}}\rph\MUV^2$, reducing $p\to p-1$. As shown in Control~2 below, Criterion~C falsely excludes the unitary UV-complete heterotic Kaluza--Klein graviphoton for all $x > 38.52$ (at $\epsilon_{\mathrm{EFT}} = 0.1$) and is therefore \emph{retired} for $\alpha_3$ tightening.
+\end{itemize}
+
+\subsection{Theorem 4: CEMZ Positivity Dominance and the Four UV Controls}
+\label{sec:thm4}
+
+Evaluating Eq.~\eqref{eq:lambert_xcrit} at the $L=10$ flat-space CEMZ dispersive positivity boundary of Caron-Huot et al.~\cite{CaronHuot2022} ($|\alpha_3\MUV^2| \le 5.0720$, $|\tilde\beta_3| \le 7.10037$) yields our fourth main theorem:
+
+\begin{theorem}[Flat-Space $L=10$ CEMZ Positivity Implies Macroscopic $W^3$ Unresolvability; Lean \texttt{4a}--\texttt{5d}]
+\label{thm:cemz_dom}
+Across the entire $L=10$ flat-space CEMZ positivity island ($|\alpha_3\MUV^2|\le 5.0720$, $|\tilde\beta_3|\le 7.10037$), pure-birefringence $W^3$ Shapiro time advances relative to the corrected background $\gbar$ are strictly unresolvable ($\Delta\Phi < 1$) throughout the macroscopic black-hole EFT regime:
+\begin{itemize}
+  \item \textbf{Schwarzschild (Lean \texttt{4b}):} $\Delta\Phi_{W^3}(x) < 1$ for all $x \ge 15$ under Criterion~A ($x_{\mathrm{crit}} = 14.7144$) and all $x \ge 12$ under Criterion~B ($x_{\mathrm{crit}} = 11.0987$).
+  \item \textbf{Extremal RN Hybrid (Lean \texttt{4d}):} $\Delta\Phi_{W^3}^{\mathrm{hyb}}(x) < 1$ for all $x \ge 10$ under Criterion~A ($x_{\mathrm{crit}} = 9.2483$) and all $x \ge 7$ under Criterion~B ($x_{\mathrm{crit}} = 6.2944$). Even the full odd-sector trace ($2\times$ hybrid scale, Lean \texttt{4c}) clears $\Delta\Phi < 1$ for all $x \ge 12$ ($x_{\mathrm{crit}} = 11.9877$ asymptotic / $8.3113$ local).
+\end{itemize}
+By contrast, uncompensated $\alpha_3 WFF$ at the $L=10$ boundary remains resolvable up to $x_{\mathrm{crit}} = 206.63$ (Criterion~A) and $x_{\mathrm{crit}} = 91.66$ (Criterion~B) on Schwarzschild ($270.92$ / $98.85$ on uncompensated extremal RN), tightening $|\alpha_3\MUV^2|\le 2.21$ at $x=30$ under Criterion~B on Schwarzschild, while on extremal dyonic RN inside $\Cph$ the $F^4$ delay cancels $\alpha_3$'s advance identically.
+\end{theorem}
+
+\begin{proof}[Outline of Lean Cubic-Dominance Proof]
+For $W^3$, $\Delta\Phi(x) \propto x^{-3}\ln(k_b x)$. Using the elementary concavity tangent of the logarithm at a chosen anchor $c$, $\ln(t) \le \ln(c) - 1 + t/c$, together with verified rational upper bounds $\sqrt{3} < \frac{17321}{10000}$, $\sqrt{2} < \frac{14143}{10000}$ (\texttt{theorem\_4a}) and six elementary rational log anchors ($\ln 26 < 3.26$, $\ln 24 < 3.18$, $\ln 20 < 3.00$, $\ln 7 < 1.95$, $\ln 4 < 1.39$, $\ln 3 < 1.10$), the inequality $\Delta\Phi(x) < 1$ reduces to positivity of a cubic polynomial $P(x) = a x^3 - b x - d$ for all rational $x \ge x_0$. Shifting $y = x - x_0 \ge 0$ makes all four polynomial coefficients strictly positive, establishing $\Delta\Phi(x) < 1$ for \emph{all} $x\ge x_0$ simultaneously without numerical grid discretization (\texttt{shapiro\_cubic\_unresolvability}).
+\end{proof}
+
+We stress-test Theorem~\ref{thm:cemz_dom} against four explicit physical UV completions (Table~\ref{tab:uv_controls} and Figure~\ref{fig:cemz_controls}):
+\begin{enumerate}
+  \item \textbf{Control 1 (Type~II Superstring, Lean \texttt{5a}):} Maximal supersymmetry forces $\alpha_3 = \beta_3 = 0$; strictly inside the CEMZ island, $\Cph$, and $\CWGC$ with identically zero Shapiro advance.
+  \item \textbf{Control 2 (Heterotic String KK Graviphoton~\cite{GrossSloan1987}, Lean \texttt{5b}):} Compactification on $S^1$ generates $|\alpha_3\MUV^2| = \frac{1}{2}$ ($9.86\%$ of the $L=10$ bound) with $\tilde\beta_3 = 0$. Under the physical local cutoff $\omega_{\mathrm{loc}}\le\MUV$ (Criterion~B), $\Delta\Phi_{\alpha_3}(x)$ peaks at $0.736 < 1$ (at $x=e$, with $\Delta\Phi_{\alpha_3}(10) = 0.461$) and is strictly unresolvable for all $x > 1$. Under Criterion~A it crosses $1$ only at $x_{\mathrm{crit}} = 9.81$, whereas Criterion~C exceeds $1$ for all $x > 38.52$, confirming that Criterion~C must be retired for $\alpha_3$ bounds. (Note: Lean \texttt{theorem\_5b} certifies CEMZ $<10\%$ membership and a saturated $B_3=0$ cone-inclusion witness, not the $\alpha_3$ Shapiro bound.)
+  \item \textbf{Control 3 (Bosonic String KLT~\cite{KLT1986,MetsaevTseytlin1987}, Lean \texttt{5c}):} Tree-level closed bosonic string scattering gives $\alpha_3 = 0$ and $|\tilde\beta_3| = \frac{1}{6}$ ($c_{R^3}\MUV^4 = \frac{1}{3}$, $2.35\%$ of the $L=10$ bound). Exact Lambert-$W$ crossovers are $x_{\mathrm{crit}} = 3.46$ (asymptotic) and $2.18$ (local), with $\Delta\Phi_{W^3}(10) = 0.0307 \ll 1$; Lean proves strict unresolvability for all $x\ge 3$ (local) and $x\ge 4$ (asymptotic).
+  \item \textbf{Control 4 (1-Loop Charged Matter of Spins $s=0,\frac{1}{2},1$~\cite{DrummondHathrell1980}, Lean \texttt{5d}):} Integrating out a minimally coupled massive charged complex scalar ($s=0$), Dirac fermion ($s=\frac{1}{2}$), or $W^\pm$ vector ($s=1$) with threshold $\MUV = 2m$ gives (in common units of $(15120\pi^2)^{-1}$ at $e=1, m=\MPl$) $(\alpha_3\MUV^2, \tilde\beta_3) = (-21,+1)$, $(+42,-2)$, and $(-63,+3)$ respectively, exhibiting universal opposite-sign correlation $\alpha_3^{(s)}\beta_3^{(s)} < 0$. Even at extreme $e=1, m=\MPl$, $|\alpha_3\MUV^2|\le 4.22\times 10^{-4}$ and $|\tilde\beta_3|\le 2.01\times 10^{-5}$, giving $\Delta\Phi_{W^3}(10) \le 3.70\times 10^{-6}$ and strict unresolvability on Schwarzschild for all $x\ge 2$. \emph{Schwinger Validity Caveat:} On extremal RN at $x = 10$, light charged states (e.g., Standard Model $e^-, W^\pm$ or $m=10^{-2}\MPl$, Controls 4a--4c) violate the Schwinger pair-production threshold~\cite{Schwinger1951} $eE_0 \ll m^2$ (requiring $x \gg e\MPl/m$) by up to $10^{20}\times$ and therefore lie outside charged-matter EFT validity on extremal RN; on neutral Schwarzschild ($E_0 = 0$), all Controls 4a--4f remain strictly valid.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Regime / UV Control & $|\alpha_3\MUV^2|$ & $|\tilde\beta_3|$ & $x_{\mathrm{crit}}(W^3)$ & $x_{\mathrm{crit}}(\alpha_3)$ & $\Delta\Phi_{\mathrm{loc}}(10)$ \\
+ & & & (asymp / local) & (asymp / local) & ($W^3$ / $\alpha_3$) \\
+\midrule
+$L=10$ CEMZ Max (Schw) & $5.0720$ & $7.10037$ & $14.71 / 11.10$ & $206.63 / 91.66$ & $1.31 / 4.67$ \\
+$L=10$ CEMZ Max (ExtRN odd-tr) & $5.0720$ & $7.10037$ & $11.99 / 8.31$ & $270.92 / 98.85^*$ & $0.624 / 4.95^*$ \\
+$L=10$ CEMZ Max (ExtRN hyb) & $5.0720$ & $7.10037$ & $9.25 / 6.29$ & $270.92 / 98.85^*$ & $0.312 / 4.95^*$ \\
+Control 1: Type~II Superstring & $0$ & $0$ & NEVER & NEVER & $0 / 0$ \\
+Control 2: Heterotic KK & $0.500$ & $0$ & NEVER & $9.81 /$ NEVER & $0 / 0.461$ \\
+Control 3: Bosonic String KLT & $0$ & $1/6$ & $3.46 / 2.18$ & NEVER & $0.0307 / 0$ \\
+Control 4a: 1-Loop Scalar ($10^{-2}\MPl$) & $1.29\times 10^{-5}$ & $6.70\times 10^{-10}$ & NEVER & NEVER & $1.2\times 10^{-10} / 1.2\times 10^{-5}$ \\
+Control 4b: 1-Loop Dirac $e^-$ (SM) & $2.58\times 10^{-5}$ & $5.90\times 10^{-49}$ & NEVER & NEVER & $1.1\times 10^{-49} / 2.4\times 10^{-5}$ \\
+Control 4c: 1-Loop $W^\pm$ (SM) & $3.87\times 10^{-5}$ & $2.19\times 10^{-38}$ & NEVER & NEVER & $4.0\times 10^{-39} / 3.6\times 10^{-5}$ \\
+Control 4f: 1-Loop Vector ($e=1,\MPl$) & $4.22\times 10^{-4}$ & $2.01\times 10^{-5}$ & NEVER & NEVER & $3.7\times 10^{-6} / 3.9\times 10^{-4}$ \\
+\bottomrule
+\end{tabular}}
+\caption{Exact Lambert-$W$ pure-birefringence Shapiro resolvability crossovers relative to $\gbar$ across the $L=10$ CEMZ boundary and all four UV controls (from \texttt{verify/step4\_shapiro\_cemz.json}). Asterisks ($^*$) indicate uncompensated $\alpha_3$ values on extremal RN; inside $\Cph$, $F^4$ cancels $\alpha_3$'s advance. For Control~2, Criterion~B peaks at $0.736 < 1$. Controls~4a--4c are strictly valid on Schwarzschild ($E_0=0$) but exceed the Schwinger bound on extremal RN at $x=10$.}
+\label{tab:uv_controls}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_cemz_shapiro_controls.pdf}
+  \caption{\textbf{Macroscopic Shapiro resolvability vs.\ $L=10$ flat-space CEMZ positivity and UV controls (Theorem~\ref{thm:cemz_dom}).} (a)~Pure-birefringence $W^3$ phase advance $\Delta\Phi_{W^3}(x)$ vs.\ $x=\rph\MUV$: because $\Delta\Phi_{W^3}\sim x^{-3}\ln x$, the $L=10$ CEMZ bound already enforces $\Delta\Phi<1$ for $x\ge 15$ on Schwarzschild and $x\ge 10$ on extremal RN hybrid; Bosonic String KLT ($x_{\mathrm{crit}}=3.46$) and 1-loop charged matter lie deep inside the unresolvable region. (b)~Contrast with uncompensated $\alpha_3 WFF$ ($\sim x^{-1}\ln x$): the $L=10$ boundary remains resolvable up to $x\approx 92$ under the physical local cutoff $\omega_{\mathrm{loc}}\le\MUV$, while Heterotic KK peaks at $0.736 < 1$ (at $x=e$).}
+  \label{fig:cemz_controls}
+\end{figure}
+
+%==============================================================================
+\section{Formal Verification Architecture, Trust Boundary, and Methodology Disclosure}
+\label{sec:lean_trust}
+%==============================================================================
+
+\subsection{Zero-Mathlib Lean 4.36.0 Proof Archive}
+\label{sec:lean_arch}
+
+To guarantee that no algebraic slip, sign error, or quantifier gap contaminates our main theorems, we formalized all four mathematical pillars in a standalone Lean~4.36.0~\cite{MouraUllrich2021} file, \texttt{Master\_EM\_W3\_Theorem.lean} (1,093 lines, 0 Mathlib dependencies, SHA-256 \texttt{\small 0aede120\allowbreak 7de9184e\allowbreak 515ae1c4\allowbreak d09f5317\allowbreak 4ea5d5fc\allowbreak f589d7c0\allowbreak 6f2402cb\allowbreak 76f06f36}). The file compiles with exit code~0, 0 warnings, 0 \texttt{sorry}, 0 \texttt{admit}, and 0 custom axioms across all 24 public theorems (using only the standard Lean kernel axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with two theorems using zero axioms altogether). A companion witness harness, \texttt{anti\_vacuity\_\allowbreak check.lean} (SHA-256 \texttt{\small e4e3cf07\allowbreak 8eefa56c\allowbreak dc2832d4\allowbreak 730b18e6\allowbreak 03425d46\allowbreak 9cf2a2fe\allowbreak bd2ebe0b\allowbreak 228d373b}), imports the compiled \texttt{.olean} archive and instantiates all 24/24 public theorems on concrete, non-degenerate numerical witnesses (including tight boundary checks at $(a_2, B_3) = (100, -827)$ vs.\ $(100, -828)$ and $(a_1, B_3) = (169, 112)$ vs.\ $(169, 113)$), ruling out vacuous hypotheses.
+
+\subsection{Explicit Four-Layer Trust Boundary}
+\label{sec:trust_boundary}
+
+Machine-checked formalization is scientifically meaningful only when the boundary between kernel-proved logic and external physics assumptions is stated with complete transparency. Table~\ref{tab:trust_boundary} delineates this boundary across all four parts of our proof archive.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{6.5cm}@{}}
+\toprule
+Layer & Kernel-Proved in Lean 4.36.0 & External Physics Inputs (Python/SymPy + Critic) \\
+\midrule
+\textbf{Part 1:} Dispersion \& Duality & Exact identity \texttt{theorem\_1b} in $\mathbb{Z}[x,y,u]$; horizon vanishing \& bulk sign flip (\texttt{1a}); photon-sphere evaluations $\pm\frac{160}{81}$ (\texttt{1c}) and $\Tr_+=-\Tr_\times=-\frac{27}{8}$ (\texttt{1d}). & 4D covariant + RWZ derivation of $(\Tr_\times,\Tr_+)$ from $\mathcal{L}$ (Method~1 vs.\ Method~2 to $10^{-11}$--$10^{-8}$); calculus differentiation $\frac{d}{dr}[\dots]$ linking \texttt{1b} to Eq.~\eqref{eq:shapiro_def}. \\[4pt]
+\textbf{Part 2:} Hybrid Cone $\Cph$ & Bidirectional equivalence \texttt{theorem\_2c} between \texttt{InCphHyb} and $2\times 2$ negative semidefiniteness on all Pythagorean triples $p^2+s^2=q^2$; trace invariance (\texttt{2b}); $B_3=0$ reduction (\texttt{2d}); collapse (\texttt{2a}). & $4\times 4$ Gertsenshtein block diagonalization ($\Omega_G\gg|\Delta|$, verified over 64 angles to $2.3\times 10^{-4}$); continuity lifting from rational Pythagorean triples to all $\theta_d\in\mathbb{R}$. \\[4pt]
+\textbf{Part 3:} WGC Obstruction \& Sharp IFF & Explicit witnesses $W_1, W_2$ (\texttt{3a}, \texttt{3b}); exact SOS sufficiency (\texttt{3c}--\texttt{3e}); full two-sided sharp necessity for both $B_3>0$ (\texttt{3f}) and $B_3<0$ (\texttt{3g}). & Reduced-action derivation of horizon shift $-\frac{4}{21}$ and $\mathcal{W}^{(W^3)}(\theta_d)$; density lifting from $\mathbb{Q}\cap[-1,1]$ to $\cos(2\theta_d)\in[-1,1]$. \\[4pt]
+\textbf{Parts 4--6:} CEMZ Dominance \& UV Controls & Strict cubic unresolvability over all rational $x\ge x_0$ given rational concavity lines (\texttt{4b}--\texttt{4d}, \texttt{5c}, \texttt{5d}); $\sqrt{3},\sqrt{2}$ rational bounds (\texttt{4a}); CEMZ \& cone membership (\texttt{5a}--\texttt{5d}, \texttt{master}). & Grazing log prefactors ($80\sqrt{3}, 54\sqrt{2}, 27\sqrt{2}$); concavity of $\ln$ and 6 elementary rational anchors ($\ln 26<3.26,\dots,\ln 3<1.10$); $\pi^2>9$; 1-loop matching ratios and $L=10$ CEMZ bounds ($5.0720$, $7.10037$). \\
+\bottomrule
+\end{tabular}
+\caption{Explicit four-layer Lean~4.36.0 trust boundary separating kernel-certified algebraic proofs from external physics derivations and numerical inputs.}
+\label{tab:trust_boundary}
+\end{table}
+
+\subsection{Methodology and AI-Assistance Disclosure}
+\label{sec:disclosure}
+
+In accordance with emerging editorial standards for transparency in computational theoretical physics, we disclose that large-language-model (LLM) research agents assisted during the symbolic exploration, dual-method code generation, adversarial blind-critic auditing (\texttt{audit/\allowbreak CRITIC\_G1\_SIGNOFF.md}), Lean~4 proof synthesis, and manuscript preparation under direct human supervision and direction. No scientific claim, equation, numerical value, or bibliographic reference in this paper rests on unverified LLM output:
+\begin{itemize}
+  \item Every formal theorem is independently checked by the deterministic Lean~4.36.0 kernel (0 \texttt{sorry}, verified non-vacuous via \texttt{anti\_vacuity\_check.lean}).
+  \item Every differential equation, Taylor jet, RWZ master potential, $4\times 4$ matrix diagonalization, and Shapiro quadrature integral is independently executed by deterministic Python/SymPy/SciPy scripts in \texttt{verify/} and reproduced in a single command via \texttt{make all}.
+  \item During adversarial blind-critic review, an earlier representation-dependent rank-1 photon-shift interpretation was detected, retracted, and replaced by the strictly invariant sector-trace formulation certified here (logged transparently in \texttt{audit/\allowbreak CRITIC\_G1\_SIGNOFF.md}).
+  \item Every entry in \texttt{paper/\allowbreak references.bib} has been verified programmatically against the live arXiv API, CrossRef API, or primary journal archival record (logged in \texttt{audit/\allowbreak CITATION\_AUDIT.md}, which caught and corrected a prior author misattribution of \texttt{arXiv:2401.05524} to Scott Melville~\cite{Melville2024}).
+\end{itemize}
+
+%==============================================================================
+\section{Conclusions and Open Directions}
+\label{sec:conclusions}
+%==============================================================================
+
+We have established an exact, machine-checked $O(\beta_3)$ synthesis linking curved-background black-hole causality, flat-space $S$-matrix positivity, and the extremal dyonic Weak Gravity Conjecture in four-dimensional Einstein--Maxwell EFT with cubic Weyl curvature $W^3$. Three qualitative lessons emerge:
+
+First, local phase-velocity shifts relative to $\gbar$ cannot be conflated with asymptotic $S$-matrix causality violations: the nonzero radial shift $\delta c_r^2(r) = -96 f_0(3x-10y)/r^4$ is a pure radial diffeomorphism whose isotropic scattering integral vanishes identically on every Reissner--Nordstr\"om spacetime via Eq.~\eqref{eq:total_deriv}, leaving pure opposite-sign asymptotic birefringence.
+
+Second, on extremal dyonic RN black holes, Gertsenshtein mixing projects $W^3$ strictly through its gauge- and duality-invariant sector traces $(\Tr_\times, \Tr_+) = (+\frac{27}{8}, -\frac{27}{8})$, allowing $F^4$ positivity to shield a finite range of $B_3\neq 0$ inside the grazing-orbit cone $\Cph$. However, this shielding breaks the pure dimension-8 implication $\Cph\subseteq\CWGC$ for \emph{both} signs of $B_3$, restoring WGC if and only if $B_3$ lies inside the exact asymmetric window $-8.27957\,a_2 \le B_3 \le +0.66272\,a_1$.
+
+Third, because $W^3$ grazing phase advances decay cubically ($\Delta\Phi\sim x^{-3}\ln x$), the $L=10$ flat-space CEMZ positivity bound already guarantees macroscopic unresolvability ($\Delta\Phi < 1$ for $\rph\MUV \ge 15$ on Schwarzschild and $\ge 10$ on extremal RN hybrid), showing that macroscopic static black-hole scattering does not tighten $|\tilde\beta_3|$ beyond flat-space $S$-matrix bounds---in sharp contrast to uncompensated dimension-8 $\alpha_3 WFF$ ($\sim x^{-1}\ln x$).
+
+Three natural open directions remain: (i) extending the coupled $4\times 4$ hybrid analysis and total-derivative duality test to spinning Kerr--Newman black holes ($\chi\neq 0$), where parity-odd $\tilde{W}W^2$ operators also enter~\cite{Cano2019}; (ii) incorporating dimension-8 quartic Weyl operators ($W^4$) alongside $O(\beta_3^2)$ corrections to determine whether isotropic $W^4$ shifts modify the two-sided WGC window; and (iii) analyzing coupled renormalization-group running of $(\alpha_1, \alpha_2, \alpha_3, \beta_3)$ across charged-particle thresholds in strong extremal electric fields where Schwinger pair production modifies the naive EFT domain.
+
+%==============================================================================
+\clearpage
+\appendix
+\section{Exact Polynomial Coefficients and Numerical Verification Tables}
+\label{app:tables}
+%==============================================================================
+
+For reference and reproducibility, Table~\ref{tab:poly_coeffs} lists the exact integer coefficients of the cleared dispersion polynomials in \texttt{Master\_EM\_W3\_Theorem.lean}, Table~\ref{tab:m2_bench} summarizes representative Method~1 and Method~2 cross-verification residuals from \texttt{verify/\allowbreak results\_g1a.json}, and Table~\ref{tab:extrn_shapiro} lists the exact extremal RN 1PM, 2PM, and grazing-orbit Shapiro coefficients from \texttt{verify/\allowbreak step4\_shapiro\_cemz.json}.
+
+\begin{table}[!ht]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Polynomial ($r^4\cdot\text{shift}$) & $x$ & $y$ & $x^2$ & $xy$ & $y^2$ & $x s^2$ & $y s^2$ & $x^2 s^2$ & $xy s^2$ / $y^2 s^2$ \\
+\midrule
+$\delta c_r^2(x,y)$ & $-288$ & $+960$ & $+288$ & $-1248$ & $+960$ & $0$ & $0$ & $0$ & $0$ / $0$ \\
+$\Tr_\times(x,y,s^2)$ & $-288$ & $+960$ & $+288$ & $-1248$ & $+960$ & $+1440$ & $-4176$ & $-1656$ & $+6648$ / $-5376$ \\
+$\Tr_+(x,y,s^2)$ & $-288$ & $+960$ & $+288$ & $-1248$ & $+960$ & $-720$ & $+1872$ & $+864$ & $-3288$ / $+2688$ \\
+$\Tr_\times + \Tr_+$ & $-576$ & $+1920$ & $+576$ & $-2496$ & $+1920$ & $+720$ & $-2304$ & $-792$ & $+3360$ / $-2688$ \\
+\bottomrule
+\end{tabular}}
+\caption{Exact integer coefficients of the general Reissner--Nordstr\"om $W^3$ dispersion polynomials in units of $\beta_3\kappa^2/r^4$, with $x=r_s/r$, $y=r_Q^2/r^2$, and $s^2 = \sin^2\psi = f_0 b^2/r^2$.}
+\label{tab:poly_coeffs}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$r / (G\MBH)$ & $\sin^2\psi$ & Polarization & Method & Numerical Output & Relative Error vs.\ Exact \\
+\midrule
+$3.0$ & $0.00$ & $\times$ / $+$ & Method 1 (4D jet) & $-0.7901234565$ / $-0.7901234562$ & $4.04\times 10^{-10}$ / $7.44\times 10^{-10}$ \\
+$3.0$ & $0.50$ & $\times$ / $+$ & Method 2 (RWZ) & $+0.5925925926$ / $-1.3827160694$ & $1.28\times 10^{-12}$ / $1.45\times 10^{-8}$ \\
+$3.0$ & $0.75$ & $\times$ / $+$ & Method 2 (RWZ) & $+1.2839506172$ / $-1.6790123761$ & $8.49\times 10^{-11}$ / $1.81\times 10^{-8}$ \\
+$4.0$ & $0.00$ & $\times$ / $+$ & Method 1 (4D jet) & $-0.2812500000$ / $-0.2812499999$ & $9.28\times 10^{-11}$ / $2.31\times 10^{-10}$ \\
+$4.0$ & $0.75$ & $\times$ / $+$ & Method 2 (RWZ) & $+0.6152343750$ / $-0.7031249976$ & $1.59\times 10^{-11}$ / $3.37\times 10^{-9}$ \\
+$5.0$ & $0.50$ & $\times$ / $+$ & Method 2 (RWZ) & $+0.1382400000$ / $-0.2304000000$ & $1.73\times 10^{-11}$ / $1.63\times 10^{-10}$ \\
+$10.0$ & $0.00$ & $\times$ / $+$ & Method 1 (4D jet) & $-0.0046080000$ / $-0.0046080000$ & $3.57\times 10^{-9}$ / $5.73\times 10^{-9}$ \\
+$10.0$ & $0.75$ & $\times$ / $+$ & Method 2 (RWZ) & $+0.0120240000$ / $-0.0128160000$ & $2.65\times 10^{-11}$ / $1.15\times 10^{-10}$ \\
+\bottomrule
+\end{tabular}}
+\caption{Representative benchmark subset of the 24-point Schwarzschild cross-verification between Method~1 (4D covariant 5th-order Taylor jet) and Method~2 (high-$\ell$ Regge--Wheeler--Zerilli Richardson extrapolation) in \texttt{verify/results\_g1a.json}. Maximum relative error across all 24 Method~2 angular points is $1.81\times 10^{-8}$.}
+\label{tab:m2_bench}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Extremal RN Channel (units $\beta_3\kappa^2$) & Fixed-$b$ $\Delta T_{\mathrm{eik}}(b)$ & Grazing $C_{\log}$ [$\rext^{-3}$] & Grazing $C_{\log}$ [$\rph^{-3}$] \\
+\midrule
+Coupled Hybrid Odd ($\mathrm{hyb}_\times$) vs.\ $\gbar$ & $-576\dfrac{\rext}{b^4} - \dfrac{2205\pi}{4}\dfrac{\rext^2}{b^5}$ & $-\dfrac{27\sqrt{2}}{8}$ ($-4.77297$) & $-27\sqrt{2}$ ($-38.1838$) \\[6pt]
+Coupled Hybrid Even ($\mathrm{hyb}_+$) vs.\ $\gbar$ & $+576\dfrac{\rext}{b^4} + \dfrac{2205\pi}{4}\dfrac{\rext^2}{b^5}$ & $+\dfrac{27\sqrt{2}}{8}$ ($+4.77297$) & $+27\sqrt{2}$ ($+38.1838$) \\[6pt]
+Full Odd-Sector Trace ($\Tr_\times$) vs.\ $\gbar$ & $-1152\dfrac{\rext}{b^4} - \dfrac{2205\pi}{2}\dfrac{\rext^2}{b^5}$ & $-\dfrac{27\sqrt{2}}{4}$ ($-9.54594$) & $-54\sqrt{2}$ ($-76.3675$) \\[6pt]
+Background Null Ray on $\gbar$ vs.\ GR & $0 - \dfrac{27\pi}{2}\dfrac{\rext^2}{b^5}$ & $-\dfrac{293\sqrt{2}}{672}$ ($-0.61661$) & $-\dfrac{293\sqrt{2}}{84}$ ($-4.9329$) \\
+\bottomrule
+\end{tabular}}
+\caption{Exact extremal Reissner--Nordstr\"om ($r_s=2\rext$, $r_Q=\rext$, $\rph=2\rext$, $\bph=4\rext$) asymptotic Shapiro time delays from \texttt{verify/step4\_shapiro\_cemz.json}. Quadrature confirms $\Delta T_{\mathrm{hyb},\times}^{\mathrm{pure}} + \Delta T_{\mathrm{hyb},+}^{\mathrm{pure}} = 0$ to relative error $4.27\times 10^{-16}$ across $b\in[4.001, 50]\rext$, and matches all $C_{\log}$ slopes to $<6.4\times 10^{-6}$.}
+\label{tab:extrn_shapiro}
+\end{table}
+
+\clearpage
+%==============================================================================
+\section{Inventory of All 24 Lean 4.36.0 Public Theorems}
+\label{app:lean}
+%==============================================================================
+
+Table~\ref{tab:lean_inventory} enumerates all 24 public theorems certified in \texttt{Master\_EM\_W3\_Theorem.lean} (1,093 lines, Lean~4.36.0, 0 Mathlib dependencies, 0 \texttt{sorry}, 0 warnings), together with their exact source line numbers and \texttt{\#print axioms} audit results. All 24 theorems are independently instantiated on concrete non-degenerate witnesses in \texttt{anti\_vacuity\_check.lean}.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clll@{}}
+\toprule
+\# & Public Theorem Identifier (Line) & Mathematical Content Certified & Kernel Axioms \\
+\midrule
+1 & \texttt{theorem\_1a\_radial\_horizon\_vanishing\_and\_nonzero\_bulk} (L295) & Horizon zero ($f_0=0\Rightarrow\delta c_r^2=0$) \& ExtRN bulk sign flip & \texttt{propext, Quot.sound} \\
+2 & \texttt{theorem\_1b\_all\_orders\_rn\_total\_derivative\_identity} (L314) & Exact $\mathbb{Z}[x,y,u]$ total-derivative identity (Eq.~\eqref{eq:poly_id}) & \texttt{std3}$^\dagger$ \\
+3 & \texttt{theorem\_1c\_schwarzschild\_photon\_sphere\_birefringence} (L335) & Schw $\delta c_{\theta,\times}^2=-\delta c_{\theta,+}^2=+\frac{160}{81}$ \& dichotomy & \texttt{propext, Quot.sound} \\
+4 & \texttt{theorem\_1d\_extremal\_rn\_photon\_sphere\_trace\_opposition} (L351) & ExtRN $\Tr_\times=+\frac{27}{8}$, $\Tr_+=-\frac{27}{8}=-\Tr_\times$ & \texttt{none} \\
+5 & \texttt{theorem\_2a\_decoupled\_graviton\_cone\_collapse} (L389) & Opposite-sign unshielded subluminality $\iff B_3=0$ & \texttt{std3} \\
+6 & \texttt{theorem\_2b\_hybrid\_trace\_invariance} (L395) & $M_{11}+M_{22}=-32(a_1+a_2)q$ independent of $A_3,B_3,\theta_d$ & \texttt{std3} \\
+7 & \texttt{theorem\_2c\_hybrid\_cone\_exact\_equivalence} (L403) & $\Cph \iff \mathbf{M}_{\mathrm{hyb}}(\theta_d)\preceq 0$ on all Pythagorean triples & \texttt{std3} \\
+8 & \texttt{theorem\_2d\_exact\_reduction\_to\_track\_a3} (L483) & $B_3=0$ bidirectional reduction $\Cph \iff C_{\mathrm{ph}}^{(0)}$ & \texttt{std3} \\
+9 & \texttt{theorem\_3a\_two\_sided\_obstruction\_pos\_B3} (L502) & Witness $W_1\in\Cph\setminus\CWGC$ with $B_3>0, a_1,a_2\ge 0$ & \texttt{std3} \\
+10 & \texttt{theorem\_3b\_two\_sided\_obstruction\_neg\_B3} (L515) & Witness $W_2\in\Cph\setminus\CWGC$ with $B_3<0, a_1,a_2\ge 0$ & \texttt{std3} \\
+11 & \texttt{theorem\_3c\_sharp\_restoration\_pos\_B3} (L586) & SOS sufficiency: $0\le 169B_3\le 112a_1 \Rightarrow \Cph\subseteq\CWGC$ & \texttt{std3} \\
+12 & \texttt{theorem\_3d\_sharp\_restoration\_neg\_B3} (L730) & SOS sufficiency: Eq.~\eqref{eq:neg_poly} $\Rightarrow \Cph\subseteq\CWGC$ & \texttt{std3} \\
+13 & \texttt{theorem\_3e\_unified\_rational\_master\_inclusion} (L752) & Unified rational sufficiency $-8a_2\le B_3\le\frac{112}{169}a_1$ & \texttt{std3} \\
+14 & \texttt{theorem\_3f\_sharpness\_necessity\_pos\_B3} (L785) & Strict necessity: $112a_1 < 169B_3 \Rightarrow \exists$ counterexample & \texttt{std3} \\
+15 & \texttt{theorem\_3g\_sharpness\_necessity\_neg\_B3} (L804) & Strict necessity for $B_3<0$ violating Eq.~\eqref{eq:neg_poly} & \texttt{std3} \\
+16 & \texttt{theorem\_4a\_sqrt\_rational\_upper\_bounds} (L851) & $\sqrt{3}<1.7321$ and $\sqrt{2}<1.4143$ exact integer checks & \texttt{none} \\
+17 & \texttt{theorem\_4b\_schwarzschild\_w3\_unresolvability} (L863) & $L=10$ CEMZ $\Rightarrow \Delta\Phi_{W^3}^{\mathrm{Schw}}(x)<1$ for all $x\ge 15$ & \texttt{std3} \\
+18 & \texttt{theorem\_4c\_extrn\_graviton\_w3\_unresolvability} (L884) & $L=10$ CEMZ $\Rightarrow \Delta\Phi_{W^3}^{\mathrm{odd}}(x)<1$ for all $x\ge 12$ & \texttt{std3} \\
+19 & \texttt{theorem\_4d\_extrn\_hybrid\_w3\_unresolvability} (L905) & $L=10$ CEMZ $\Rightarrow \Delta\Phi_{W^3}^{\mathrm{hyb}}(x)<1$ for all $x\ge 10$ & \texttt{std3} \\
+20 & \texttt{theorem\_5a\_control1\_type\_II\_superstring} (L927) & Control 1: Type~II CEMZ, cone, WGC \& zero delay & \texttt{std3} \\
+21 & \texttt{theorem\_5b\_control2\_heterotic\_kk\_graviphoton} (L943) & Control 2: CEMZ $<10\%$ \& saturated $B_3=0$ witness & \texttt{std3} \\
+22 & \texttt{theorem\_5c\_control3\_bosonic\_string\_klt} (L962) & Control 3: KLT CEMZ $<2.4\%$ \& $\Delta\Phi<1$ ($x\ge 3$ loc / $4$ as.) & \texttt{std3} \\
+23 & \texttt{theorem\_5d\_control4\_one\_loop\_charged\_matter} (L1001) & Control 4: $\alpha_3^{(s)}\beta_3^{(s)}<0$, CEMZ, $\Delta\Phi<1$ ($x\ge 2$) & \texttt{std3} \\
+24 & \texttt{theorem\_master\_em\_w3\_charter} (L1030) & Unified top-level charter chaining Parts~1, 3, and~5 & \texttt{std3} \\
+\bottomrule
+\end{tabular}}
+\caption{Complete inventory of all 24 public theorems in \texttt{Master\_EM\_W3\_Theorem.lean}. $^\dagger$\texttt{std3} denotes the three standard Lean~4 kernel axioms \texttt{[propext, Classical.choice, Quot.sound]}. Note: while \texttt{theorem\_master\_em\_w3\_charter} directly chains Parts~1, 3, and~5, Parts~2 (\texttt{2a}--\texttt{2d}) and~4 (\texttt{4a}--\texttt{4d}) are individually proved and non-vacuously instantiated in \texttt{anti\_vacuity\_check.lean}.}
+\label{tab:lean_inventory}
+\end{table}
+
+\paragraph{Certified Artifact SHA-256 Manifest:}
+\begin{itemize}
+  \item \texttt{Master\_EM\_W3\_Theorem.lean}: \texttt{\small 0aede1207de9184e\allowbreak 515ae1c4d09f5317\allowbreak 4ea5d5fcf589d7c0\allowbreak 6f2402cb76f06f36}
+  \item \texttt{anti\_vacuity\_check.lean}: \texttt{\small e4e3cf078eefa56c\allowbreak dc2832d4730b18e6\allowbreak 03425d469cf2a2fe\allowbreak bd2ebe0b228d373b}
+\end{itemize}
+
+{\footnotesize
+\setlength{\bibsep}{2pt}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+}
 
 \end{document}
