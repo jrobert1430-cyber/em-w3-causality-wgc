@@ -1,0 +1,22 @@
+{
+  "title": "Causality, Positivity, and the Weak Gravity Conjecture in Einstein-Maxwell Theory with Cubic Weyl Curvature",
+  "upload_type": "software",
+  "description": "AI-generated research artifact (heuristic guidance and curation: Josh Roberts; zero human authorship of mathematical derivations, Lean 4.36.0 proofs, Python verification scripts, figures, or manuscript prose; not yet human peer-reviewed). Unified O(beta_3) characterization of curved-background causality, flat-space L=10 CEMZ positivity, and the extremal dyonic Weak Gravity Conjecture (WGC) in 4D Einstein-Maxwell effective field theory with cubic Weyl curvature beta_3 I_1(W). Includes a 19-page manuscript (paper/main.pdf), 3 reproducible vector figures, 35 live-verified BibTeX references, dual-method Python/SymPy verification scripts, and a standalone zero-Mathlib Lean 4.36.0 proof archive (Master_EM_W3_Theorem.lean, 1,093 LOC, 24/24 public theorems, 0 sorry, plus anti_vacuity_check.lean). Code and Lean proofs are licensed Apache-2.0; manuscript and audit prose are CC-BY-4.0.",
+  "creators": [
+    {
+      "name": "Autonomous AI Research Agents (Heuristic Guidance & Curation: Josh Roberts)"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "cubic weyl curvature",
+    "einstein-maxwell effective field theory",
+    "weak gravity conjecture",
+    "reissner-nordstrom black hole",
+    "shapiro time delay",
+    "cemz positivity bounds",
+    "birefringence",
+    "lean 4 formal verification"
+  ],
+  "notes": "Provenance: All derivations, Lean 4.36.0 proofs, Python scripts, figures, and prose were generated autonomously by AI research agents guided strictly by human-supplied reasoning and verification heuristics (Josh Roberts). Dual license: Apache-2.0 (code/Lean) and CC-BY-4.0 (manuscript/prose)."
+}
