@@ -30,7 +30,8 @@
 
 \title{\Large\textbf{Causality, Positivity, and the Weak Gravity Conjecture in Einstein--Maxwell Theory with Cubic Weyl Curvature}}
 
-\author{Josh Roberts\thanks{Independent researcher. Reproducible verification scripts, Lean~4.36.0 proof archive, and audit records accompany this manuscript.}}
+\author{Autonomous AI Research Agents\\
+\normalsize\textnormal{Heuristic Guidance \& Curation: Josh Roberts}\thanks{There was no human authorship of the mathematical derivations, Lean~4.36.0 proofs, Python verification scripts, figures, or manuscript prose. Human intervention (Josh Roberts) was restricted strictly to supplying high-level problem framing and epistemic/reasoning heuristics for autonomous LLM research agents, and curating the resulting repository. See Section~\ref{sec:disclosure} for full provenance disclosure.}}
 
 \date{December 10, 2026}
 
@@ -691,14 +692,16 @@ Layer & Kernel-Proved in Lean 4.36.0 & External Physics Inputs (Python/SymPy + C
 \label{tab:trust_boundary}
 \end{table}
 
-\subsection{Methodology and AI-Assistance Disclosure}
+\subsection{Methodology and Provenance Disclosure}
 \label{sec:disclosure}
 
-In accordance with emerging editorial standards for transparency in computational theoretical physics, we disclose that large-language-model (LLM) research agents assisted during the symbolic exploration, dual-method code generation, adversarial blind-critic auditing (\texttt{audit/\allowbreak CRITIC\_G1\_SIGNOFF.md}), Lean~4 proof synthesis, and manuscript preparation under direct human supervision and direction. No scientific claim, equation, numerical value, or bibliographic reference in this paper rests on unverified LLM output:
+To ensure complete scientific transparency, we state the exact provenance of this document upfront: \textbf{there was no human authorship of the mathematical derivations, symbolic computations, numerical scripts, Lean~4.36.0 proofs, figures, or manuscript prose.} All technical work---including exploratory derivations, dual-method code generation, adversarial blind-critic auditing (\texttt{audit/\allowbreak CRITIC\_G1\_SIGNOFF.md}), Lean~4 proof synthesis, bibliography auditing, and manuscript drafting---was performed autonomously by large-language-model (LLM) research agents. Human intervention (Josh Roberts) was restricted strictly to supplying high-level problem framing and general reasoning/epistemic heuristics (requiring decoupled blind-critic falsification, independent dual-method cross-checks, live citation checks, and standalone formal verification) and curating the repository.
+
+Accordingly, readers should place \emph{zero} epistemic weight on authorial authority or unverified prose, and this work has \textbf{not yet undergone external human peer review}. Every claim is presented solely to be judged against its deterministic, independently inspectable verification artifacts:
 \begin{itemize}
-  \item Every formal theorem is independently checked by the deterministic Lean~4.36.0 kernel (0 \texttt{sorry}, verified non-vacuous via \texttt{anti\_vacuity\_check.lean}).
+  \item Every formal theorem is independently checked by the deterministic Lean~4.36.0 kernel (0 \texttt{sorry}, standard axioms only, verified non-vacuous via \texttt{anti\_vacuity\_check.lean}).
   \item Every differential equation, Taylor jet, RWZ master potential, $4\times 4$ matrix diagonalization, and Shapiro quadrature integral is independently executed by deterministic Python/SymPy/SciPy scripts in \texttt{verify/} and reproduced in a single command via \texttt{make all}.
-  \item During adversarial blind-critic review, an earlier representation-dependent rank-1 photon-shift interpretation was detected, retracted, and replaced by the strictly invariant sector-trace formulation certified here (logged transparently in \texttt{audit/\allowbreak CRITIC\_G1\_SIGNOFF.md}).
+  \item During automated adversarial blind-critic review, an earlier representation-dependent rank-1 photon-shift interpretation was detected, retracted, and replaced by the strictly invariant sector-trace formulation certified here (logged transparently in \texttt{audit/\allowbreak CRITIC\_G1\_SIGNOFF.md}).
   \item Every entry in \texttt{paper/\allowbreak references.bib} has been verified programmatically against the live arXiv API, CrossRef API, or primary journal archival record (logged in \texttt{audit/\allowbreak CITATION\_AUDIT.md}, which caught and corrected a prior author misattribution of \texttt{arXiv:2401.05524} to Scott Melville~\cite{Melville2024}).
 \end{itemize}
 

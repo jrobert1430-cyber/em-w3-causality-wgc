@@ -1,6 +1,6 @@
 # Causality, Positivity, and the Weak Gravity Conjecture in Einstein–Maxwell Theory with Cubic Weyl Curvature (`DOI-65`)
 
-**Author:** Josh Roberts  
+**Provenance:** Autonomous AI Research Agents (Heuristic Guidance & Curation: Josh Roberts — no human authorship of derivations, proofs, code, or prose; not yet human peer-reviewed)  
 **Date:** 2026-12-10  
 **License:** Dual `Apache-2.0` (code, verification scripts, Lean 4 proofs) + `CC-BY-4.0` (manuscript & audit prose)
 
@@ -25,7 +25,7 @@ Higher-derivative cubic Weyl curvature $W^3$ is the leading parity-even purely g
 
 - **Lean 4.36.0 Kernel Archive:** [`Master_EM_W3_Theorem.lean`](Master_EM_W3_Theorem.lean) (`1,093` LOC, `24/24` public theorems, `0 sorry`, `0` warnings, `0` Mathlib dependencies, standard axioms only, SHA-256 `0aede1207de9184e515ae1c4d09f53174ea5d5fcf589d7c06f2402cb76f06f36`) plus concrete-witness non-vacuity harness [`anti_vacuity_check.lean`](anti_vacuity_check.lean) (SHA-256 `e4e3cf078eefa56cdc2832d4730b18e603425d469cf2a2febd2ebe0b228d373b`).
 - **Journal-Ready Manuscript & Vector Figures (`paper/`):**
-  - `paper/main.tex` -> `paper/main.pdf` (`19` pages, `0` LaTeX/BibTeX errors/warnings, `0` undefined refs, full derivations, 4-layer trust boundary, methodology & AI-assistance disclosure, and Appendices A–B).
+  - `paper/main.tex` -> `paper/main.pdf` (`19` pages, `0` LaTeX/BibTeX errors/warnings, `0` undefined refs, full derivations, 4-layer trust boundary, methodology & provenance disclosure, and Appendices A–B).
   - `paper/references.bib` (`35` live-verified references audited against arXiv & CrossRef APIs in `audit/CITATION_AUDIT.md`).
   - `paper/make_figures.py` -> `paper/figures/fig1_radial_and_birefringence.pdf`, `fig2_hybrid_cone_vs_wgc.pdf`, `fig3_cemz_shapiro_controls.pdf`.
 - **Dual-Method Physics & Numerical Verification (`verify/`):**
