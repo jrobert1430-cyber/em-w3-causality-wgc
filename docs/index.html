@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Einstein–Maxwell + W³ EFT: Causality, Positivity &amp; Dyonic WGC (DOI-65)</title>
+  <meta name="description" content="Machine-checked Lean 4.36.0 (24/24 theorems, 0 sorry) and dual-method Python/SymPy study of causality, CEMZ L=10 positivity, and the extremal dyonic Weak Gravity Conjecture in Einstein-Maxwell + cubic Weyl EFT.">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #f87171;
+      --ok: #4ade80;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(1.55rem, 3.4vw, 2.25rem);
+      line-height: 1.2;
+      margin: 0 0 14px;
+      color: #f8fafc;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin: 36px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #f8fafc;
+    }
+    p, li { color: var(--text); }
+    .lead {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 22px 0;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat .v { font-size: 1.4rem; font-weight: 700; margin-top: 4px; color: #f8fafc; }
+    .stat .v.bad { color: var(--danger); }
+    .stat .v.good { color: var(--ok); }
+    .stat .v.accent { color: var(--accent); }
+    .stat .v.purple { color: var(--purple); }
+    .stat .s { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    figure {
+      margin: 26px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    figure img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 10px; padding: 0 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 0.9rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { background: #172033; color: #cbd5e1; font-weight: 600; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:last-child td { border-bottom: none; }
+    .pill-bad { color: var(--danger); font-weight: 600; }
+    .pill-good { color: var(--ok); font-weight: 600; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: #1e293b;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #e2e8f0;
+    }
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+    }
+    pre code { background: none; padding: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 24px; }
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+    }
+    .btn:hover { background: #263449; text-decoration: none; }
+    footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">DOI-65 · Lean 4.36.0 + Dual-Method EFT Audit</div>
+  <h1>Causality, Positivity, and the Weak Gravity Conjecture in Einstein–Maxwell + W³ EFT</h1>
+  <p class="lead">19-page manuscript, dual-method Python/SymPy verification, Blind-Critic sign-off (<code>0 P0 / 0 P1</code>), and zero-Mathlib Lean 4.36.0 formal archive for cubic Weyl curvature <code>β₃ I₁(W)</code> and dimension-8 operators <code>(α₁, α₂, α₃)</code>.</p>
+
+  <div class="links">
+    <a class="btn" href="https://github.com/jrobert1430-cyber/em-w3-causality-wgc">GitHub Repository</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/em-w3-causality-wgc/blob/main/paper/main.pdf">Manuscript PDF (19 pp.)</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/em-w3-causality-wgc/blob/main/Master_EM_W3_Theorem.lean">Lean 4 Certificate</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/em-w3-causality-wgc/blob/main/audit/CRITIC_G1_SIGNOFF.md">Blind-Critic Sign-Off</a>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.25069392">Zenodo DOI</a>
+  </div>
+
+  <div class="callout">
+    <strong>Plain-English Bottom Line:</strong> Around any Reissner–Nordström black hole, cubic Weyl curvature (<code>W³</code>) shifts local radial graviton speeds relative to the corrected background metric <code>ḡ</code> (<code>r⁴ δc_r² = -96 f₀(3x - 10y)</code>), yet its isotropic scattering integral is an <strong>exact total radial derivative</strong>—enforcing exact opposite-sign asymptotic birefringence (<code>ΔT_hyb,×^pure + ΔT_hyb,+^pure ≡ 0</code>). At the extremal dyonic photon sphere (<code>r_ph = 2 r_ext</code>), grazing-orbit causality implies the Weak Gravity Conjecture <strong>if and only if</strong> <code>B₃</code> lies inside the exact two-sided window <code>-8.27957 a₂ ≤ B₃ ≤ +0.66272 a₁</code>. Meanwhile, flat-space <code>L = 10</code> CEMZ positivity (<code>|β̃₃| ≤ 7.10037</code>) already keeps pure-birefringence <code>W³</code> Shapiro advances strictly unresolvable (<code>ΔΦ &lt; 1</code>) for all macroscopic black holes (<code>r_ph M_UV ≥ 15</code> on Schwarzschild; <code>≥ 10</code> on extremal RN hybrid).
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="k">Lean 4.36.0 Archive</div>
+      <div class="v good">24 / 24</div>
+      <div class="s">0 sorry · 0 Mathlib · 1,093 LOC</div>
+    </div>
+    <div class="stat">
+      <div class="k">Dual-Method Match</div>
+      <div class="v accent">5.15e-11 – 1.81e-8</div>
+      <div class="s">4D covariant jet vs. high-ℓ RWZ</div>
+    </div>
+    <div class="stat">
+      <div class="k">Sharp WGC Window</div>
+      <div class="v purple">[-8.28 a₂, +0.66 a₁]</div>
+      <div class="s">49,323 MC checks · 0 violations</div>
+    </div>
+    <div class="stat">
+      <div class="k">L=10 CEMZ Crossover</div>
+      <div class="v good">x_crit = 14.71</div>
+      <div class="s">Schw asymp · 9.25 ExtRN hybrid</div>
+    </div>
+  </div>
+
+  <figure>
+    <img src="overview.svg" alt="Three-panel summary of W³ birefringence duality, two-sided WGC window, and L=10 CEMZ Shapiro crossovers">
+    <figcaption><strong>Left:</strong> Exact opposite-sign photon-sphere shifts and total-derivative asymptotic trace cancellation across all Reissner–Nordström black holes. <strong>Center:</strong> Exact algebraic IFF window for extremal dyonic RN WGC inside the grazing-orbit hybrid cone <code>C_ph,hyb^(W³)</code>. <strong>Right:</strong> Crossover scales <code>x_crit = (r_ph M_UV)_crit</code> below the macroscopic EFT threshold <code>x = 15</code> at the <code>L=10</code> CEMZ positivity boundary.</figcaption>
+  </figure>
+
+  <h2>1. Exact Birefringence, Duality &amp; Coupled Hybrid Cones</h2>
+  <p>Two independent engines—<strong>Method 1</strong> (4D covariant 5th-order 2D Taylor jet) and <strong>Method 2</strong> (exact odd Regge–Wheeler and even Martel–Poisson/Zerilli high-<code>ℓ</code> master equations, <code>ℓ ∈ {200, 400, 800}</code>)—agree across all 24 angular test points to <code>5.15e-11</code>–<code>1.81e-8</code>:</p>
+  <pre><code>r⁴ δc_r²(r) = -96 f₀(r) (3x - 10y)   [vanishes at every horizon f₀ = 0]
+(Tr_× + Tr_+) / [2 f₀ √(1 - f₀ b²/r²)] ≡ d/dr [β₃ κ² (72 r_s/r⁴ - 192 r_Q²/r⁵) √(1 - f₀ b²/r²)]</code></pre>
+  <ul>
+    <li><strong>Schwarzschild photon sphere (<code>r_ph = 3M</code>):</strong> Tangential turning-point shifts are strictly opposite-sign: <code>δc_θ,×² = +160/81</code> vs. <code>δc_θ,+² = -160/81</code> (units <code>β₃ κ² / M_BH⁴</code>), giving grazing log coefficients <code>C_log = ∓ 80√3/27</code> (<code>∓ 5.13200 M_BH⁻³</code>).</li>
+    <li><strong>Extremal dyonic RN hybrid cone (<code>r_ph = 2 r_ext</code>):</strong> Only the basis- and duality-invariant coupled hybrid traces <code>(Tr_×, Tr_+) = (+27/8, -27/8)</code> are physical EFT observables. Grazing-orbit causality (<code>b → b_ph⁺</code>, <code>C_log ≥ 0</code>) holds for all dyonic angles <code>θ_d</code> iff <code>(3/2)|A₃| ≤ 4 a₁ + (27/8) B₃</code> and <code>(3/2)|A₃| ≤ 4 a₂ - (27/8) B₃</code>.</li>
+    <li><strong>Two-sided WGC obstruction &amp; sharp restoration:</strong> Imposing <code>a₁, a₂ ≥ 0</code> still yields explicit WGC violations for both signs of <code>B₃ ≠ 0</code> (<code>W₁ = -169/336</code> at <code>B₃ = +1</code>; <code>W₂ = -5/84</code> at <code>B₃ = -1</code>). Extremal dyonic WGC holds for all <code>θ_d</code> <strong>if and only if</strong> <code>-(1792/429 + 32√27223/1287) a₂ ≤ B₃ ≤ +(112/169) a₁</code> (<code>-8.27957 a₂ ≤ B₃ ≤ +0.66272 a₁</code>).</li>
+  </ul>
+
+  <h2>2. L=10 CEMZ Positivity vs. Curved-BH Shapiro Delays &amp; UV Controls</h2>
+  <p>With diffraction localization <code>Δb ≳ 1/ω</code> (parabolic-barrier Kemble parameter <code>ε_B = √2 ω Δb</code> on Schwarzschild, <code>2 ω Δb</code> on ExtRN), the crossover scale <code>x_crit = (r_ph M_UV)_crit</code> marks where pure-birefringence phase shifts relative to <code>ḡ</code> reach <code>ΔΦ = 1</code>:</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Regime / UV Control</th>
+        <th class="num">|α₃ M_UV²|</th>
+        <th class="num">|β̃₃|</th>
+        <th class="num">x_crit(W³) (asymp / local)</th>
+        <th class="num">x_crit(α₃) (asymp / local)</th>
+        <th>Verdict (pure biref. vs ḡ)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>L=10 CEMZ Max (Schw)</strong></td>
+        <td class="num">5.0720</td>
+        <td class="num">7.10037</td>
+        <td class="num">14.71 / 11.10</td>
+        <td class="num">206.63 / 91.66</td>
+        <td class="pill-good">W³ unresolvable ∀ x ≥ 15</td>
+      </tr>
+      <tr>
+        <td><strong>L=10 CEMZ Max (ExtRN odd / hyb)</strong></td>
+        <td class="num">5.0720</td>
+        <td class="num">7.10037</td>
+        <td class="num">11.99/8.31 · 9.25/6.29</td>
+        <td class="num">270.92 / 98.85 (uncomp.)</td>
+        <td class="pill-good">W³ unresolvable ∀ x ≥ 10–12</td>
+      </tr>
+      <tr>
+        <td><strong>Control 1: Type II Superstring</strong></td>
+        <td class="num">0</td>
+        <td class="num">0</td>
+        <td class="num">NEVER</td>
+        <td class="num">NEVER</td>
+        <td class="pill-good">Strictly causal</td>
+      </tr>
+      <tr>
+        <td><strong>Control 2: Heterotic KK</strong></td>
+        <td class="num">0.500</td>
+        <td class="num">0</td>
+        <td class="num">NEVER</td>
+        <td class="num">9.81 / NEVER (peak 0.736)</td>
+        <td class="pill-good">Unresolvable under ω_loc ≤ M_UV</td>
+      </tr>
+      <tr>
+        <td><strong>Control 3: Bosonic String KLT</strong></td>
+        <td class="num">0</td>
+        <td class="num">1/6</td>
+        <td class="num">3.46 / 2.18</td>
+        <td class="num">NEVER</td>
+        <td class="pill-good">Unresolvable ∀ x ≥ 3 (loc) / 4 (asymp)</td>
+      </tr>
+      <tr>
+        <td><strong>Control 4: 1-Loop Scalar / Dirac / W±</strong></td>
+        <td class="num">≤ 4.2×10⁻⁴</td>
+        <td class="num">≤ 2.0×10⁻⁵</td>
+        <td class="num">NEVER (ΔΦ ≤ 3.7×10⁻⁶)</td>
+        <td class="num">NEVER (ΔΦ ≤ 3.9×10⁻⁴)</td>
+        <td class="pill-good">Unresolvable on Schw (x ≥ 2)</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Key contrast:</strong> Flat-space <code>L=10</code> CEMZ positivity already guarantees strict unresolvability of all pure-gravity <code>W³</code> Shapiro advances across macroscopic black holes (<code>r_ph M_UV ≥ 15</code>). Uncompensated <code>α₃ WFF</code> remains resolvable up to <code>x ≈ 92</code> under <code>ω_loc ≤ M_UV</code> (while boosted dRT Criterion C is retired for <code>α₃</code> because it falsely excludes Heterotic KK for <code>x &gt; 38.52</code>), and on extremal dyonic RN inside <code>C_ph,hyb^(W³)</code> the <code>F⁴</code> delay cancels <code>α₃</code>'s advance.</p>
+
+  <h2>3. Lean 4.36.0 Formalization &amp; 4-Layer Trust Boundary</h2>
+  <p><code>Master_EM_W3_Theorem.lean</code> (<code>1,093</code> LOC, SHA-256 <code>0aede1207de9184e515ae1c4d09f53174ea5d5fcf589d7c06f2402cb76f06f36</code>) proves all <code>24 / 24</code> public theorems with <code>0 sorry</code>, <code>0</code> warnings, <code>0</code> Mathlib dependencies, and standard axioms only, paired with the concrete-witness non-vacuity harness <code>anti_vacuity_check.lean</code>.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Part</th>
+        <th>Kernel-Proved Scope (Lean 4.36.0)</th>
+        <th>External Physics / Analytic Bridges</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Part 1 (1a–1d)</strong></td>
+        <td>All-orders RN total-derivative polynomial identity in <code>ℤ[x,y,u]</code>; horizon vanishing; exact photon-sphere evaluations (<code>±160/81</code>, <code>±27/8</code>)</td>
+        <td>4D covariant derivation of <code>dcTrOddPoly</code>, <code>dcTrEvenPoly</code>; radial calculus derivative linking <code>1b</code> to eikonal integral</td>
+      </tr>
+      <tr>
+        <td><strong>Part 2 (2a–2d)</strong></td>
+        <td>Bidirectional equivalence <code>InCphHyb ↔ 2×2 PSD</code> on all Pythagorean triples <code>p²+s²=q²</code>; trace invariance; Track A3 reduction at <code>B₃ = 0</code></td>
+        <td><code>4×4</code> Gertsenshtein block diagonalization (<code>max_4x4_vs_Mhyb_err = 2.28e-4</code>); continuity lifting to <code>θ_d ∈ ℝ</code></td>
+      </tr>
+      <tr>
+        <td><strong>Part 3 (3a–3g)</strong></td>
+        <td>Two-sided obstruction witnesses (<code>3a</code>, <code>3b</code>), SOS restoration sufficiency (<code>3c</code>–<code>3e</code>), and full two-sided sharpness necessity (<code>3f</code>, <code>3g</code>)</td>
+        <td>1D reduced-action derivation of <code>W84</code>; density lifting from <code>ℚ ∩ [-1, 1]</code> to <code>θ_d ∈ ℝ</code></td>
+      </tr>
+      <tr>
+        <td><strong>Parts 4–6 (4a–5d, 6)</strong></td>
+        <td>Rational <code>√3</code>, <code>√2</code> upper bounds; cubic unresolvability over rationals <code>x ≥ x₀</code>; CEMZ membership &amp; control witnesses; unified charter</td>
+        <td>Log prefactors (<code>80√3, 54√2, 27√2</code>), <code>Real.log</code> concavity anchors (<code>ln 26 &lt; 3.26, …, ln 3 &lt; 1.10</code>), <code>L=10</code> CEMZ SDP bounds</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. Assumptions, Scope Boundaries &amp; How to Challenge / Reproduce</h2>
+  <ul>
+    <li><strong>Scope boundaries:</strong> Results are proved at <code>O(β₃)</code> for parity-even static spherical Einstein–Maxwell + <code>W³</code> + <code>WFF</code> + <code>F⁴</code> EFT. Spinning Kerr–Newman backgrounds (<code>χ ≠ 0</code>), quartic <code>W⁴</code> operators, and charged-matter Controls 4a–4c on ExtRN at <code>x = 10</code> (which violate the Schwinger limit <code>e E₀ ≪ m²</code>) lie outside the valid scope.</li>
+    <li><strong>Falsification &amp; audit hooks:</strong> Independently audit (a) <code>verify/verify_all_methods_1e12.py</code> for 4D diffeomorphism/gauge invariance vs. RWZ master equations, (b) <code>verify/step3_coupled_4x4_and_cones.py</code> for the <code>4×4</code> reduction and witnesses <code>W₁, W₂</code>, (c) <code>verify/step4_shapiro_cemz_controls.py</code> for local vs. asymptotic cutoff sensitivity, and (d) <code>#print axioms</code> + <code>anti_vacuity_check.lean</code>.</li>
+  </ul>
+  <pre><code>lake build
+make verify-lean
+make verify-py
+make all</code></pre>
+
+  <footer>
+    Provenance: Autonomous AI Research Agents (Heuristic Guidance &amp; Curation: Josh Roberts). Certified in <a href="https://github.com/jrobert1430-cyber/em-w3-causality-wgc/blob/main/audit/CRITIC_G1_SIGNOFF.md">audit/CRITIC_G1_SIGNOFF.md</a> (<code>0 P0 / 0 P1</code>) · Technical dossier: <a href="https://github.com/jrobert1430-cyber/em-w3-causality-wgc/blob/main/audit/REPORT_G1.md">audit/REPORT_G1.md</a> · Citation audit: <a href="https://github.com/jrobert1430-cyber/em-w3-causality-wgc/blob/main/audit/CITATION_AUDIT.md">audit/CITATION_AUDIT.md</a> · Dual license: <code>Apache-2.0</code> / <code>CC-BY-4.0</code>.
+  </footer>
+</main>
+</body>
+</html>

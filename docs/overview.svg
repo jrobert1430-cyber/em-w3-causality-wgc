@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">Causality, Positivity, and the Weak Gravity Conjecture in Einstein-Maxwell + W³ EFT</title>
+  <desc>Three-panel summary showing exact opposite-sign W³ birefringence cancellation, the sharp two-sided dyonic WGC restoration window, and L=10 CEMZ Shapiro crossover scales.</desc>
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="400" rx="12" fill="#0f172a"/>
+
+  <!-- Top Header -->
+  <text x="26" y="37" class="sans" font-size="16" font-weight="700" fill="#f8fafc">Einstein–Maxwell + W³ EFT: Causality, Positivity &amp; Dyonic WGC</text>
+  <rect x="614" y="18" width="320" height="24" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="774" y="34" class="sans" font-size="11" font-weight="600" fill="#38bdf8" text-anchor="middle">Lean 4.36.0 (24/24, 0 sorry) · Blind-Critic 0 P0 / 0 P1</text>
+
+  <!-- PANEL 1: Birefringence & Exact Cancellation -->
+  <g>
+    <rect x="24" y="58" width="292" height="320" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <path d="M 34 58 H 306 A 10 10 0 0 1 316 68 V 62 H 24 V 68 A 10 10 0 0 1 34 58 Z" fill="#38bdf8"/>
+    <text x="38" y="84" class="sans" font-size="13.5" font-weight="700" fill="#38bdf8">1. Birefringence &amp; Exact Duality</text>
+    <text x="38" y="102" class="sans" font-size="11" fill="#94a3b8">Opposite-sign sector traces on all RN BHs</text>
+
+    <!-- Diverging bars -->
+    <text x="170" y="128" class="sans" font-size="11" font-weight="600" fill="#e2e8f0" text-anchor="middle">Schwarzschild Photon Sphere (r_ph = 3M)</text>
+    <line x1="170" y1="134" x2="170" y2="156" stroke="#64748b" stroke-width="1.5"/>
+    <rect x="86" y="137" width="84" height="16" rx="3" fill="#f87171"/>
+    <rect x="170" y="137" width="84" height="16" rx="3" fill="#4ade80"/>
+    <text x="80" y="149" class="mono" font-size="10.5" fill="#fca5a5" text-anchor="end">-160/81</text>
+    <text x="260" y="149" class="mono" font-size="10.5" fill="#86efac" text-anchor="start">+160/81</text>
+
+    <text x="170" y="177" class="sans" font-size="11" font-weight="600" fill="#e2e8f0" text-anchor="middle">Extremal RN Hybrid (r_ph = 2r_ext)</text>
+    <line x1="170" y1="183" x2="170" y2="205" stroke="#64748b" stroke-width="1.5"/>
+    <rect x="86" y="186" width="84" height="16" rx="3" fill="#f87171"/>
+    <rect x="170" y="186" width="84" height="16" rx="3" fill="#4ade80"/>
+    <text x="80" y="198" class="mono" font-size="10.5" fill="#fca5a5" text-anchor="end">Tr₊ -27/8</text>
+    <text x="260" y="198" class="mono" font-size="10.5" fill="#86efac" text-anchor="start">Trₓ +27/8</text>
+
+    <!-- Info Box 1 -->
+    <rect x="38" y="218" width="264" height="66" rx="7" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="48" y="237" class="sans" font-size="10.5" font-weight="600" fill="#e2e8f0">Local Radial Shift (Lean Theorem 1a)</text>
+    <text x="48" y="254" class="mono" font-size="10" fill="#cbd5e1">r⁴ δc_r² = -96 f₀(3x - 10y)</text>
+    <text x="48" y="271" class="sans" font-size="10" fill="#94a3b8">4D jet vs RWZ match: 5.15e-11 – 1.81e-8</text>
+
+    <!-- Info Box 2 -->
+    <rect x="38" y="294" width="264" height="70" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="48" y="313" class="sans" font-size="10.5" font-weight="700" fill="#38bdf8">Total-Derivative Theorem (Lean 1b)</text>
+    <text x="48" y="332" class="mono" font-size="11" font-weight="700" fill="#f8fafc">ΔT_hyb,×^pure + ΔT_hyb,+^pure ≡ 0</text>
+    <text x="48" y="350" class="sans" font-size="10" fill="#94a3b8">0 SymPy residual · 4.27e-16 quadrature</text>
+  </g>
+
+  <!-- PANEL 2: Two-Sided WGC Window -->
+  <g>
+    <rect x="334" y="58" width="292" height="320" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <path d="M 344 58 H 616 A 10 10 0 0 1 626 68 V 62 H 334 V 68 A 10 10 0 0 1 344 58 Z" fill="#a78bfa"/>
+    <text x="348" y="84" class="sans" font-size="13.5" font-weight="700" fill="#a78bfa">2. Two-Sided Dyonic WGC Window</text>
+    <text x="348" y="102" class="sans" font-size="11" fill="#94a3b8">Exact IFF inside C_ph,hyb^(W³) ∩ {a₁, a₂ ≥ 0}</text>
+
+    <!-- Window Bar -->
+    <text x="382" y="138" class="sans" font-size="10.5" font-weight="700" fill="#f87171" text-anchor="middle">W &lt; 0</text>
+    <text x="480" y="138" class="sans" font-size="10.5" font-weight="700" fill="#4ade80" text-anchor="middle">W ≥ 0 ∀ θ_d</text>
+    <text x="578" y="138" class="sans" font-size="10.5" font-weight="700" fill="#f87171" text-anchor="middle">W &lt; 0</text>
+
+    <rect x="350" y="146" width="65" height="22" rx="3" fill="#7f1d1d" stroke="#f87171" stroke-width="1"/>
+    <rect x="415" y="146" width="130" height="22" fill="#14532d" stroke="#4ade80" stroke-width="1"/>
+    <rect x="545" y="146" width="65" height="22" rx="3" fill="#7f1d1d" stroke="#f87171" stroke-width="1"/>
+
+    <line x1="415" y1="168" x2="415" y2="178" stroke="#e2e8f0" stroke-width="1.2"/>
+    <line x1="480" y1="146" x2="480" y2="178" stroke="#94a3b8" stroke-dasharray="2,2" stroke-width="1"/>
+    <line x1="545" y1="168" x2="545" y2="178" stroke="#e2e8f0" stroke-width="1.2"/>
+
+    <text x="415" y="192" class="mono" font-size="10" fill="#e2e8f0" text-anchor="middle">-8.27957 a₂</text>
+    <text x="545" y="192" class="mono" font-size="10" fill="#e2e8f0" text-anchor="middle">+0.66272 a₁</text>
+    <text x="480" y="207" class="mono" font-size="9.5" fill="#94a3b8" text-anchor="middle">B₃ = 0 (Track A3)</text>
+
+    <!-- Exact Endpoints Box -->
+    <rect x="348" y="218" width="264" height="66" rx="7" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="358" y="237" class="sans" font-size="10.5" font-weight="600" fill="#a78bfa">Exact Algebraic Bounds (Lean 3c–3g)</text>
+    <text x="358" y="254" class="mono" font-size="10" fill="#cbd5e1">Lower: -(1792/429 + 32√27223/1287) a₂</text>
+    <text x="358" y="271" class="mono" font-size="10" fill="#cbd5e1">Upper: +(112/169) a₁</text>
+
+    <!-- Witnesses Box -->
+    <rect x="348" y="294" width="264" height="70" rx="7" fill="#0f172a" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="358" y="313" class="sans" font-size="10.5" font-weight="700" fill="#fca5a5">Violations: W₁ = -169/336 · W₂ = -5/84</text>
+    <text x="358" y="332" class="sans" font-size="10.5" font-weight="600" fill="#4ade80">49,323 Monte Carlo checks (0 violations)</text>
+    <text x="358" y="350" class="mono" font-size="9.5" fill="#94a3b8">B₃ = 0: κ²|α₃| ≤ (8/3) min(α₁, α₂)</text>
+  </g>
+
+  <!-- PANEL 3: CEMZ L=10 vs Curved Shapiro -->
+  <g>
+    <rect x="644" y="58" width="292" height="320" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <path d="M 654 58 H 926 A 10 10 0 0 1 936 68 V 62 H 644 V 68 A 10 10 0 0 1 654 58 Z" fill="#4ade80"/>
+    <text x="658" y="84" class="sans" font-size="13.5" font-weight="700" fill="#4ade80">3. CEMZ L=10 vs. Curved Shapiro</text>
+    <text x="658" y="102" class="sans" font-size="10.5" fill="#94a3b8">Crossover x_crit = (r_ph M_UV)_crit (ΔΦ &lt; 1 above)</text>
+
+    <!-- Threshold line x = 15 (770 + 15*7.2 = 878) -->
+    <text x="878" y="123" class="mono" font-size="9.5" font-weight="700" fill="#4ade80" text-anchor="middle">x = 15</text>
+    <line x1="878" y1="128" x2="878" y2="232" stroke="#4ade80" stroke-dasharray="3,3" stroke-width="1.4"/>
+    <line x1="770" y1="128" x2="770" y2="232" stroke="#475569" stroke-width="1"/>
+
+    <!-- Bars: scale x_start=770, 1 unit = 7.2px -->
+    <text x="658" y="144" class="sans" font-size="10.5" fill="#e2e8f0">Bosonic KLT</text>
+    <rect x="770" y="133" width="25" height="14" rx="2" fill="#38bdf8"/>
+    <text x="801" y="144" class="mono" font-size="10" fill="#cbd5e1">3.46</text>
+
+    <text x="658" y="170" class="sans" font-size="10.5" fill="#e2e8f0">ExtRN Hyb (max)</text>
+    <rect x="770" y="159" width="67" height="14" rx="2" fill="#a78bfa"/>
+    <text x="843" y="170" class="mono" font-size="10" fill="#cbd5e1">9.25</text>
+
+    <text x="658" y="196" class="sans" font-size="10.5" fill="#e2e8f0">ExtRN Odd (max)</text>
+    <rect x="770" y="185" width="86" height="14" rx="2" fill="#a78bfa"/>
+    <text x="862" y="196" class="mono" font-size="10" fill="#cbd5e1">11.99</text>
+
+    <text x="658" y="222" class="sans" font-size="10.5" fill="#e2e8f0">Schw W³ (max)</text>
+    <rect x="770" y="211" width="106" height="14" rx="2" fill="#4ade80"/>
+    <text x="883" y="222" class="mono" font-size="10" font-weight="700" fill="#86efac">14.71</text>
+
+    <text x="658" y="246" class="sans" font-size="9.8" fill="#94a3b8">Asymp ω ≤ M_UV (local: 2.18, 6.29, 8.31, 11.10)</text>
+
+    <!-- Bottom Summary Box -->
+    <rect x="658" y="256" width="264" height="108" rx="7" fill="#0f172a" stroke="#4ade80" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="668" y="275" class="sans" font-size="10.5" font-weight="700" fill="#4ade80">L=10 CEMZ: |α̃₃| ≤ 5.0720, |β̃₃| ≤ 7.10037</text>
+    <text x="668" y="294" class="sans" font-size="10" fill="#e2e8f0">W³ unresolvable ∀ x ≥ 15 (Schw), ≥ 10 (ExtRN)</text>
+    <text x="668" y="312" class="sans" font-size="10" fill="#cbd5e1">Schw α₃ WFF: x_crit = 91.66 (loc) / 206.63</text>
+    <text x="668" y="330" class="sans" font-size="10" fill="#94a3b8">Heterotic KK: NEVER under ω_loc (peak 0.736)</text>
+    <text x="668" y="348" class="sans" font-size="10" fill="#94a3b8">Type II &amp; 1-Loop (s=0,½,1): NEVER on Schw</text>
+  </g>
+</svg>
